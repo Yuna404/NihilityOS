@@ -10,6 +10,7 @@
 - The installer can go on with an installation that was cut, without downloading everything again. It waits for the internet to come back and keeps your Wi-Fi.
 - The installer warns you before it starts: Secure Boot, battery, little memory. It also shows the time left.
 - With DMS, the computer asks for your password when it wakes up, as with Noctalia. This is for new installations: otherwise, turn it on in the settings of DMS, lock screen.
+- The keyboard no longer turns into a QWERTY one when the wallpaper changes while the computer is very busy.
 - With Noctalia: the bar stays open when the memory is full, and the file search of DMS no longer runs for nothing.
 - NVIDIA with Noctalia: when the card crashes and is repaired, the computer no longer restarts for nothing.
 - Crash traces really fit in 500 MB, and a small tool no longer crashes silently at every start.
