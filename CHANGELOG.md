@@ -1,5 +1,10 @@
 # Nouveautés de NihilityOS
 
+## 31 décembre 2026 : des Proton toujours à jour
+- Nihility Gaming : « Dernière version » installe le Proton le plus récent, dans l'édition que tu choisis (v3 par exemple). Tu le choisis une seule fois dans Steam, il se met à jour tout seul à l'ouverture de Nihility Gaming.
+- Le gros bouton Installer prend maintenant l'édition choisie, plus toujours la normale.
+- TwintailLauncher trouve aussi les Proton installés là, sans prendre de place en plus.
+
 ## 31 décembre 2026 : Nihility Gaming
 - Nouvelle appli, Nihility Gaming. Page Proton : télécharge, mets à jour ou supprime Proton Wineland (celui qu'on conseille), CachyOS, GE et quelques autres. Steam, Heroic et Lutris les trouvent tout seuls.
 - Page Presets : nos réglages pour ta carte graphique, à coller dans un jeu ou à activer partout, avec Proton Wineland.
