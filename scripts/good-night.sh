@@ -128,8 +128,9 @@ trap 'kill "$watcher" 2> /dev/null || true' EXIT
 
 # Its answer: 10 turn off, 11 sleep, anything else stay on.
 code=0
-QML_XHR_ALLOW_FILE_READ=1 systemd-inhibit --what=sleep --who="Nihility" --why="Downloads" --mode=block \
-  qml "$WINDOW" -- "$FRAMES" "$GOOD_NIGHT_STATUS" 9>&- || code=$?
+awake=(systemd-inhibit --what=sleep --who=Nihility --why=Downloads --mode=block)
+"${awake[@]}" true || awake=()
+QML_XHR_ALLOW_FILE_READ=1 "${awake[@]}" qml "$WINDOW" -- "$FRAMES" "$GOOD_NIGHT_STATUS" 9>&- || code=$?
 
 # Without -i: an app that asks to wait is respected.
 case $code in
