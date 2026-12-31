@@ -8,6 +8,7 @@ in
   # ---- Scripts ---- #
   # Each one is a file of scripts/ with the programs it needs.
   bcd-sys = final.callPackage ./bcd-sys.nix { };
+  boot-splash = final.callPackage ./boot-splash.nix { };
   config-backup = final.callPackage ./config-backup.nix { };
   disk-automount = final.callPackage ./disk-automount.nix { };
   gpu-reset = final.callPackage ./gpu-reset.nix { };

@@ -5,6 +5,7 @@
     # ---- System ---- #
     ./system/nix.nix
     ./system/boot.nix
+    ./system/splash.nix
     ./system/kernel.nix
     ./system/memory.nix
     ./system/storage.nix

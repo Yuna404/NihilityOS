@@ -1,0 +1,78 @@
+# The black hole of the boot screen. Escape shows the lines of text instead.
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+# ---- Black Hole ---- #
+frames = 60;
+tick = 0;
+height = 0;
+width = 0;
+pictures = [];
+hole = Sprite();
+
+# A name used in a function stays inside it, unless it exists here before.
+# Two calls for one picture: 50 calls per second, 25 pictures.
+fun refresh () {
+  # The real driver can change the size of the screen while it starts.
+  if (Window.GetHeight() != height) {
+    height = Window.GetHeight();
+    pictures = [];
+    # Not more than 1300, the pictures stay in memory while the computer starts.
+    width = Math.Int(Math.Min(Math.Min(height * 0.7, Window.GetWidth() * 0.7), 1300));
+  }
+
+  if (tick % 2 == 0) {
+    frame = Math.Int(tick / 2) % frames;
+    # Each picture is read once, then kept at the size of the screen.
+    if (!pictures[frame]) pictures[frame] = Image(frame + ".png").Scale(width, Math.Int(width * 0.6));
+    hole.SetImage(pictures[frame]);
+    hole.SetX(Math.Int((Window.GetWidth() - width) / 2));
+    hole.SetY(Math.Int((height - width * 0.6) / 2));
+  }
+
+  # The start is soft.
+  hole.SetOpacity(Math.Min(tick / 40, 1));
+  tick++;
+}
+Plymouth.SetRefreshFunction(refresh);
+
+# ---- Text Below ---- #
+# Only for a disk password, or a message that needs the person.
+fun write (sprite, text, line) {
+  picture = Image.Text(text, 0.93, 0.87, 0.93, 1, "Sans 14");
+  sprite.SetImage(picture);
+  sprite.SetPosition(Window.GetWidth() / 2 - picture.GetWidth() / 2, Window.GetHeight() * 0.76 + line * 34, 10);
+}
+
+prompt = Sprite();
+answer = Sprite();
+note = Sprite();
+
+fun ask (text, typed) {
+  prompt.SetOpacity(1);
+  answer.SetOpacity(1);
+  write(prompt, text, 0);
+  write(answer, typed, 1);
+}
+fun password (text, count) {
+  dots = " ";
+  for (i = 0; i < count; i++) dots += "• ";
+  ask(text, dots);
+}
+fun question (text, typed) { ask(text, typed + "_"); }
+fun normal () {
+  prompt.SetOpacity(0);
+  answer.SetOpacity(0);
+}
+fun message (text) {
+  note.SetOpacity(1);
+  write(note, text, 2);
+}
+fun hide (text) { note.SetOpacity(0); }
+
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayNormalFunction(normal);
+Plymouth.SetDisplayMessageFunction(message);
+Plymouth.SetHideMessageFunction(hide);

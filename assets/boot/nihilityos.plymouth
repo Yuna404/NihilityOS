@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=NihilityOS
+Description=The black hole of NihilityOS
+ModuleName=script
+
+[script]
+ImageDir=@out@/share/plymouth/themes/nihilityos
+ScriptFile=@out@/share/plymouth/themes/nihilityos/nihilityos.script

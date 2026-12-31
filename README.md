@@ -72,6 +72,7 @@ The computers already installed keep their old files, so:
 | --- | --- |
 | `modules/`, `home/` | The system, and the apps and links of the user |
 | `pkgs/`, `scripts/` | Our own tools |
+| `assets/` | The boot animation |
 | `config/` | The settings that the installer copies |
 | `template/` | The small folder of each computer |
 | `installer/` | The window, the script and the USB drive |
