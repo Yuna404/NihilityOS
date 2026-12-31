@@ -17,6 +17,7 @@ let
       "dms"
       "dankcal"
       "dfiles"
+      "dsearch"
       "matugen"
     ];
     noctalia = [
@@ -25,7 +26,6 @@ let
     ];
   }.${vars.shell}
   ++ [
-    "dsearch"
     "dux"
     "fastfetch"
     "underterm/config"
