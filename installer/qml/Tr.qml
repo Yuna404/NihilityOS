@@ -21,8 +21,20 @@ QtObject {
         "welcomeTitle": ["Welcome to NihilityOS", "Bienvenue dans NihilityOS"],
         "welcomeText": ["A few questions, then the installer does the rest. Nothing is written on your disks before the last page.",
                         "Quelques questions, et l'installateur fait le reste. Rien n'est écrit sur tes disques avant la dernière page."],
+        "unfinishedTitle": ["An installation stopped before the end", "Une installation s'est arrêtée avant la fin"],
+        "unfinishedText": ["NihilityOS for %1, \"%2\". What was downloaded is still on the disk: it can go on from there, no question again.",
+                           "NihilityOS pour %1, « %2 ». Ce qui était téléchargé est encore sur le disque : on peut continuer de là, sans refaire les questions."],
+        "unfinishedPassword": ["The password is never kept: choose it again", "Le mot de passe n'est jamais gardé : choisis-le à nouveau"],
+        "carryOn": ["Go on", "Continuer"],
+        "startOver": ["Start over", "Tout recommencer"],
+        "riskSecureBoot": ["Secure Boot is on: NihilityOS would not start after the installation. Turn it off in the settings of the computer (BIOS), then start the USB drive again.",
+                           "Secure Boot est activé : NihilityOS ne démarrerait pas après l'installation. Désactive-le dans les réglages du PC (BIOS), puis redémarre sur la clé USB."],
+        "riskBattery": ["The computer runs on its battery (%1 %). Plug it in: the installation can last an hour.", "Le PC est sur sa batterie (%1 %). Branche-le : l'installation peut durer une heure."],
+        "riskHidden": ["A disk is hidden by the RAID mode of Intel (RST or VMD, in the BIOS). In AHCI mode it would appear, but a Windows that is already there may stop starting: look up how to prepare it first.",
+                       "Un disque est caché par le mode RAID d'Intel (RST ou VMD, dans le BIOS). En mode AHCI il apparaîtrait, mais un Windows déjà installé risque de ne plus démarrer : cherche d'abord comment le préparer."],
+        "riskMemory": ["This computer has little memory. Close everything else, and keep the installer alone.", "Ce PC a peu de mémoire. Ferme tout le reste et laisse l'installateur tout seul."],
         "chooseLanguage": ["Your language", "Ta langue"],
-        "online": ["Connected to the internet", "Connecté à internet"],
+        "online": ["Connected to the internet. If it is Wi-Fi, NihilityOS will already know it.", "Connecté à internet. Si c'est du Wi-Fi, NihilityOS le connaîtra déjà."],
         "offline": ["No internet. Connect with the network icon of the taskbar.", "Pas d'internet. Connecte-toi avec l'icône réseau de la barre des tâches."],
         "tryAgain": ["Try again", "Réessayer"],
         "noUefi": ["This computer started in the old BIOS mode. Turn on UEFI in its settings, then start the USB drive again.",
@@ -176,11 +188,18 @@ QtObject {
         "hybridShort": ["%1 + Nvidia, battery saver", "%1 + Nvidia, économie de batterie"],
 
         "installing": ["NihilityOS is being installed", "NihilityOS s'installe"],
-        "installingText": ["It downloads several GB: between 15 minutes and more than an hour, it depends on your connection.",
-                           "Il télécharge plusieurs Go : entre 15 minutes et plus d'une heure, ça dépend de ta connexion."],
+        "installingText": ["Between 15 minutes and more than an hour, it depends on your connection. The computer will not go to sleep.",
+                           "Entre 15 minutes et plus d'une heure, ça dépend de ta connexion. Le PC ne se mettra pas en veille."],
+        "installingSize": ["%1 to download.", "%1 à télécharger."],
+        "minutesLeft": ["about %1 min left", "encore %1 min environ"],
+        "waitingNetwork": ["The connection is gone. Plug the cable or join a Wi-Fi again: it goes on by itself.", "La connexion est coupée. Rebranche le câble ou reconnecte le Wi-Fi : ça repart tout seul."],
+        "nothingLost": ["Nothing is lost: what was downloaded stays on the disk, and it can go on from there.", "Rien n'est perdu : ce qui est téléchargé reste sur le disque, et ça peut repartir de là."],
+        "copyReport": ["Copy the report", "Copier le rapport"],
+        "copied": ["Copied", "Copié"],
         "step-shrink": ["Making room, don't turn the computer off", "On fait de la place, n'éteins pas le PC"],
         "step-disk": ["Preparing the disk", "Préparation du disque"],
         "step-config": ["Writing your configuration", "Écriture de ta configuration"],
+        "step-prepare": ["Making the list of what is needed, some minutes", "Je fais la liste de ce qu'il faut, quelques minutes"],
         "step-download": ["Downloading and building", "Téléchargement et construction"],
         "step-system": ["Installing the system", "Installation du système"],
         "step-finish": ["Last settings", "Derniers réglages"],
@@ -202,7 +221,7 @@ QtObject {
         "problem-disk-small": ["There is not enough space. Nothing was written.", "Il n'y a pas assez de place. Rien n'a été écrit."],
         "problem-boot-full": ["The boot partition is almost full: 300 MB must be free. Nothing was erased.", "La partition de démarrage est presque pleine : il faut 300 Mo libres. Rien n'a été effacé."],
         "problem-uefi": ["This computer did not start in UEFI mode. Nothing was written.", "Ce PC n'a pas démarré en mode UEFI. Rien n'a été écrit."],
-        "problem-download": ["The download failed. Check the connection, then start again.", "Le téléchargement a échoué. Vérifie la connexion, puis recommence."],
+        "problem-download": ["The download failed. Check the connection.", "Le téléchargement a échoué. Vérifie la connexion."],
         "problem-build": ["The system could not be built. The details say why.", "Le système n'a pas pu être construit. Les détails disent pourquoi."],
         "problem-system": ["The system could not be put on the disk. The details say why.", "Le système n'a pas pu être mis sur le disque. Les détails disent pourquoi."],
         "problem-password": ["The system is installed, but the password could not be set.", "Le système est installé, mais le mot de passe n'a pas pu être enregistré."],
@@ -212,5 +231,6 @@ QtObject {
     function system(part) { const kind = Brand.system(part.type); return kind === "windows" ? "Windows" : part.label || t(kind); }
     function date(seconds) { return new Date(seconds * 1000).toLocaleDateString(Qt.locale(theme.french ? "fr_FR" : "en_US"), "d MMMM yyyy"); }
     function size(bytes) { return bytes < 1073741824 ? Math.floor(bytes / 1048576) + (theme.french ? " Mo" : " MB") : gb(bytes) + (theme.french ? " Go" : " GB"); }
+    function tenths(bytes) { const text = (bytes / 1073741824).toFixed(1); return theme.french ? text.replace(".", ",") + " Go" : text + " GB"; }
     function gb(bytes) { return Math.floor((bytes ?? 0) / 1073741824); }
 }

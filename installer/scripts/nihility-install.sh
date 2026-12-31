@@ -5,12 +5,15 @@
 #   nihility-install config <answers> <folder>  writes the configuration in a folder, touches no disk
 #   nihility-install plan <answers>             shows what would happen to the disk, changes nothing
 #   nihility-install run <answers>              installs. The password comes from the standard input
+#   nihility-install resume <id>                goes on with an installation that was cut, "unfinished" in detect. Same password rule
+#   nihility-install forget <id>                gives up on it. Its two partitions go away when they were made beside a system
 #   nihility-install detect-demo, room-demo, demo   the same for a try of the window: invented disks, nothing written
 #
 # The disk is one of: "erase" (all of it), "beside" (.size bytes next to the system that is there, which gets
 # smaller if it must), "replace" (the place of one system, .system), "manual" (partitions that exist, .parts).
 #
-# Lines that start with @ are for the window: "@step <name>", "@progress <0-100>", "@error <name>".
+# Lines that start with @ are for the window: "@step <name>", "@progress <0-100>", "@error <name>",
+# "@waiting network" (empty when it is over), "@size <bytes to download>", "@unfinished <id>" when resume can go on.
 
 # ---- Settings ---- #
 template=${NIHILITY_TEMPLATE:?}
@@ -131,10 +134,30 @@ gaps() {
     | jq -Rn --argjson sector "$sector" '[inputs / " " | map(tonumber) | { start: .[0], end: .[1], size: (.[2] * $sector) }]'
 }
 
+# What often spoils an installation, before it starts.
+detect_risks() {
+  local supply file
+  # A battery that empties. The ones of a mouse or a gamepad have the scope "Device".
+  battery=null
+  for supply in /sys/class/power_supply/*; do
+    [ "$(cat "$supply/type" 2> /dev/null)" = Battery ] && [ "$(cat "$supply/scope" 2> /dev/null)" != Device ] || continue
+    [ "$(cat "$supply/status" 2> /dev/null)" != Discharging ] || battery=$(cat "$supply/capacity" 2> /dev/null || echo null)
+  done
+  # Four bytes of flags, then the value.
+  secure=false
+  for file in /sys/firmware/efi/efivars/SecureBoot-*; do
+    [ "$(od -An -tu1 -j4 -N1 "$file" 2> /dev/null | tr -d ' ')" != 1 ] || secure=true
+  done
+  # NVMe disks that the RAID mode of Intel (RST) hides from Linux.
+  hidden=$({ cat /sys/bus/pci/drivers/ahci/*/remapped_nvme 2> /dev/null || true; } | awk '{ sum += $1 } END { print sum + 0 }')
+}
+
 detect() {
   detect_hardware
+  detect_risks
   jq -n --arg cpu "$cpu" --arg profile "$profile" --arg amd "$amd" --arg intel "$intel" --arg nvidia "$nvidia" \
     --arg nvidiaBus "$nvidia_bus" --argjson disks "$(detect_disks)" \
+    --argjson battery "$battery" --argjson secureBoot "$secure" --argjson hiddenDisks "$hidden" --argjson unfinished "$(unfinished)" \
     --argjson uefi "$([ -d /sys/firmware/efi ] && echo true || echo false)" \
     --argjson memory "$(awk '/MemTotal/ { print $2 * 1024 }' /proc/meminfo)" \
     '$ARGS.named + { cards: $ARGS.positional }' --args "${cards[@]}"
@@ -301,6 +324,80 @@ disk_parts() {
     .[] | select(.path == $disk) | (any(.parts[]; .type == "swsuspend")) as $asleep
     | .parts[] | select(.size >= $min)
     | [.path, (.type | if . == "" then "unknown" else . end), .id, (.used or ($asleep and .type != "ntfs")), .number, .start, .size] | @tsv'
+}
+
+# ---- Unfinished Installation ---- #
+# From the moment the disk is ready until the end, the new system holds this note. It has the answers, never the password.
+note_file=nihility-unfinished.json
+
+write_note() {
+  local file=$target/nix/$note_file
+  jq -n --slurpfile answers "$answers" --arg root "$(lsblk -dnro PARTUUID "$root_dev")" --arg boot "$(lsblk -dnro PARTUUID "$boot_dev")" \
+    --arg home "$([ -z "$home_dev" ] || lsblk -dnro PARTUUID "$home_dev")" --arg oldBoot "$old_boot" --arg before "$before" \
+    --argjson bare "$bare" '$ARGS.named + { answers: $answers[0], own: $ARGS.positional }' --args "${own[@]#"$target"}" > "$file.new"
+  sync "$file.new"
+  mv "$file.new" "$file"
+  sync --file-system "$file"
+  noted=true
+}
+
+# The note of one partition, only when its system was never started and its partitions are all there.
+read_note() {
+  local work id note="" path=$1
+  id=$(lsblk -dnro PARTUUID "$path")
+  work=$(mktemp -d)
+  if [ -n "$id" ] && mount -o ro,rescue=nologreplay "$path" "$work" 2> /dev/null; then
+    [ -e "$work/@/var/lib/systemd/random-seed" ] || note=$(cat "$work/@nix/$note_file" 2> /dev/null || true)
+    umount "$work" || umount -l "$work"
+  fi
+  rmdir "$work" || true
+  jq -ce --arg id "$id" --argjson ids "$(lsblk -Jo PARTUUID | jq '[.. | .partuuid? // empty]')" \
+    'select(.root == $id and (.boot | IN($ids[])) and (.home == "" or (.home | IN($ids[])))) | . + { id: $id }' <<< "$note" 2> /dev/null || true
+}
+
+# The first one that is found, or null. The largest part of the answers is only for the script.
+unfinished() {
+  local path type
+  while read -r path; do
+    type=$(lsblk -dnro TYPE "/dev/$(lsblk -dnro PKNAME "$path")")
+    [ "$type" != "$disk_kind" ] || read_note "$path" | jq -c --arg path "$path" \
+      '{ id, path: $path, mode: .answers.mode, username: .answers.username, hostname: .answers.hostname, preset: .answers.preset, shell: .answers.shell }'
+  done < <(lsblk -Jo PATH,FSTYPE,LABEL,PARTN,MOUNTPOINTS | jq -r '.. | objects | select(.path? and .partn != null and .fstype == "btrfs" and .label == "NihilityOS" and all(.mountpoints[]; . == null)) | .path') \
+    | jq -s '.[0]'
+}
+
+# Sets $note and the partitions from the id that detect gave.
+find_note() {
+  local path
+  [[ $1 =~ ^[0-9a-f-]{36}$ ]] || die answers "the installation to go on with is not valid: $1"
+  path=$(readlink -f "$part/$1")
+  [ -b "$path" ] || die disk-changed "the partition of this installation is not there any more"
+  [ "$(lsblk -dnro TYPE "/dev/$(lsblk -dnro PKNAME "$path")")" = "$disk_kind" ] || die disk "$path is not on a disk that can be used"
+  [ -z "$(lsblk -dnro MOUNTPOINTS "$path")" ] || die disk-used "something is still open on $path"
+  note=$(read_note "$path")
+  [ -n "$note" ] || die disk-changed "there is no unfinished installation on $path"
+  mode=$(jq -r .answers.mode <<< "$note")
+}
+
+# The space comes back. Only partitions that this installer made, on the disk of the note.
+forget() {
+  local boot name
+  find_note "$1"
+  root_id=$(jq -r .root <<< "$note")
+  boot_id=$(jq -r .boot <<< "$note")
+  boot=$(readlink -f "$part/$boot_id")
+  disk=$(disk_of "$(readlink -f "$part/$root_id")")
+  name=$(lsblk -dnro PARTLABEL "$boot")
+  if [ "$mode" = beside ] && [ "$name" = NIHILITY-BOOT ] && [ "$(disk_of "$boot")" = "$disk" ] \
+    && [ "$(lsblk -dnro PARTLABEL "$part/$root_id")" = NihilityOS ] && [ -z "$(lsblk -dnro MOUNTPOINTS "$boot")" ]; then
+    remove_partitions
+    return
+  fi
+  work=$(mktemp -d)
+  mount -o subvol=@nix "$part/$root_id" "$work"
+  rm -f "$work/$note_file"
+  release "$work"
+  rmdir "$work"
 }
 
 # ---- Answers ---- #
@@ -613,7 +710,6 @@ show_plan() {
 
 # Without a chosen partition, /home is a subvolume of the system.
 prepare_disk() {
-  local options
   step disk
   show_plan
   [ -z "$shrink" ] || make_room
@@ -634,6 +730,13 @@ prepare_disk() {
   btrfs --quiet subvolume create "$target/@nix"
   [ -n "$home_dev" ] || btrfs --quiet subvolume create "$target/@home"
   release "$target"
+  mount_target
+}
+
+mount_target() {
+  local options
+  mkdir -p "$target"
+  mounted=true
   mount -o subvol=@,$btrfs_options "$root_dev" "$target"
   mkdir -p "$target"/{home,nix,boot}
   mount -o subvol=@nix,$btrfs_options "$root_dev" "$target/nix"
@@ -754,7 +857,7 @@ created() {
 
 # CachyOS only keeps its newest kernel online: an older USB drive has to ask for that one.
 fresh_kernel() {
-  step download
+  step prepare
   export XDG_CACHE_HOME=$target/nix/installer-cache
   # The versions of today, not the ones of the USB drive.
   retry nix flake lock "$1" || die download "NihilityOS could not be downloaded"
@@ -771,10 +874,13 @@ build() {
     die download "the sources could not be downloaded"
   }
   total=$(grep -cE '^ +/nix/store/' "$work/plan" || true)
+  step download
   info "$total packages to bring"
+  printf '@size %d\n' "$(sed -n 's/.*will be fetched (\([0-9.]*\) \([KMGT]\)iB download.*/\1\2/p' "$work/plan" | numfmt --from=iec 2> /dev/null || echo 0)"
 
   # The build stays in the store of the new system, the memory of the live system is too small for it.
-  retry nix build --store "$target" --extra-substituters 'auto?trusted=1' --print-build-logs --log-format raw \
+  # Each package is really on the disk before Nix counts it: after a power cut, the ones it has are whole.
+  retry nix build --store "$target" --option fsync-store-paths true --extra-substituters 'auto?trusted=1' --print-build-logs --log-format raw \
     --out-link "$work/system" "$flake" 2>&1 | while IFS= read -r line; do
     printf '%s\n' "$line"
     if [[ $line == "copying path "* || $line == "building '"* ]]; then
@@ -786,17 +892,44 @@ build() {
         printf '@progress %d\n' "$percent"
       fi
     fi
-  done || die build "the system could not be built"
+  done || {
+    # The version of today can be the broken one: going on takes the newest.
+    touch "$target/nix/nihility-refresh"
+    die build "the system could not be built"
+  }
 }
 
-# A cut in the network must not stop an installation of one hour.
+# A cut in the network must not stop an installation of one hour: it waits, and the try does not count.
 retry() {
-  local try
-  for try in 1 2 3; do
-    "$@" && return
+  local try=1
+  until "$@"; do
+    if ! online; then
+      wait_online || return 1
+      continue
+    fi
     info "Try $try of 3 failed."
-    [ "$try" = 3 ] || sleep 10
+    [ "$try" -lt 3 ] || return 1
+    try=$((try + 1))
+    sleep 10
   done
+}
+
+online() { curl -sfo /dev/null --max-time 8 https://cache.nixos.org/nix-cache-info; }
+
+wait_online() {
+  local try
+  info "The connection is gone, waiting for it for 20 minutes at most."
+  echo "@waiting network"
+  for try in {1..120}; do
+    sleep "${NIHILITY_WAIT:-10}"
+    if online; then
+      echo "@waiting"
+      info "The connection is back."
+      return
+    fi
+  done
+  echo "@waiting"
+  info "No connection after ${try} tries."
   return 1
 }
 
@@ -816,13 +949,28 @@ cleanup() {
     sync
     umount -R "$target" 2> /dev/null || umount -Rl "$target" 2> /dev/null || true
   fi
-  [ "$status" -eq 0 ] || [ "$mode" != beside ] || remove_partitions
+  [ -z "${awake:-}" ] || kill "$awake" 2> /dev/null || true
+  if [ "$status" -ne 0 ]; then
+    # With a note, the partitions stay: the installation can go on from there.
+    if [ "${noted:-false}" = true ]; then printf '@unfinished %s\n' "$(lsblk -dnro PARTUUID "$root_dev")"; elif [ "$mode" = beside ]; then remove_partitions; fi
+  fi
   [ -z "${work:-}" ] || rm -rf "$work"
   exit "$status"
 }
 
-run() {
-  local password username hostname home folder before system number owner own
+# The Wi-Fi that was typed on the USB drive also works at the first start. Its files are only for root.
+keep_wifi() {
+  local file folder=$target/etc/NetworkManager/system-connections
+  for file in /etc/NetworkManager/system-connections/*.nmconnection; do
+    if ! grep -qs '^type=wifi$' "$file" || grep -q '^mode=ap$' "$file"; then continue; fi
+    install -d -m 700 "$folder"
+    # Without the name of the live user, and for any Wi-Fi card.
+    (umask 077 && sed '/^permissions=/d; /^interface-name=/d; /^timestamp=/d' "$file" > "$folder/${file##*/}")
+  done
+}
+
+# Everything that both ways to install need: the password, a folder to work in, a computer that does not sleep.
+begin() {
   IFS= read -r password || true
   [ "${#password}" -ge 1 ] || die answers "a password is needed"
   [ -d /sys/firmware/efi ] || [ "$disk_kind" = loop ] || die uefi "this computer did not start in UEFI mode"
@@ -830,23 +978,69 @@ run() {
   work=$(mktemp -d)
   trap cleanup EXIT
   trap 'exit 130' INT TERM
+  if [ "$disk_kind" = disk ]; then
+    systemd-inhibit --what=shutdown:sleep:idle:handle-lid-switch --who=NihilityOS --why="NihilityOS is being installed" sleep infinity > /dev/null 2>&1 < /dev/null &
+    awake=$!
+  fi
+}
 
-  username=$(answer .username)
-  hostname=$(answer .hostname)
+run() {
+  local password home folder before bare=false own
+  begin
   plan
   prepare_disk
 
   step config
-  home=$target/home/$username
+  home=$target/home/$(answer .username)
   # Hidden: Nihility Center takes care of it. A ~/NixOS in a /home that was kept is not touched.
   folder=$home/.local/share/nihilityos
-  own=("$(created "$folder")")
-  before=$(stat -c %u "$home" 2> /dev/null || true)
   # A /home that was kept can already have a configuration.
   [ ! -e "$folder" ] || mv "$folder" "$folder.before-$(date +%Y-%m-%d-%H%M%S)"
+  own=("$(created "$folder")")
+  before=$(stat -c %u "$home" 2> /dev/null || true)
+  if [ "$(answer .preset)" = minimal ] && [ ! -e "$home/.config/umbriel" ]; then
+    bare=true
+    own+=("$(created "$home/.config/umbriel")")
+  fi
   write_config "$folder"
   nixos-generate-config --root "$target" --show-hardware-config > "$folder/hardware-configuration.nix"
+  write_note
+  install_system
+}
 
+# The disk is ready and the configuration is written: what was downloaded is still there.
+resume() {
+  local password home folder before bare own note=""
+  find_note "$1"
+  begin
+  answers=$work/answers.json
+  jq .answers <<< "$note" > "$answers"
+  check_answers
+  root_dev=$(readlink -f "$part/$1")
+  boot_dev=$(readlink -f "$part/$(jq -r .boot <<< "$note")")
+  home_dev=$(jq -r .home <<< "$note")
+  [ -z "$home_dev" ] || home_dev=$(readlink -f "$part/$home_dev")
+  old_boot=$(jq -r .oldBoot <<< "$note")
+  before=$(jq -r .before <<< "$note")
+  bare=$(jq -r .bare <<< "$note")
+  step config
+  noted=true
+  mount_target
+  home=$target/home/$(answer .username)
+  folder=$home/.local/share/nihilityos
+  [ -e "$folder/hardware-configuration.nix" ] || die disk-changed "the configuration of this installation is not there any more"
+  mapfile -t own < <(jq -r '.own[]' <<< "$note" | sed "s|^|$target|")
+  if [ -e "$target/nix/nihility-refresh" ]; then
+    retry nix flake update --flake "path:$folder" || die download "NihilityOS could not be downloaded"
+    rm "$target/nix/nihility-refresh"
+  fi
+  install_system
+}
+
+install_system() {
+  local username hostname system number owner
+  username=$(answer .username)
+  hostname=$(answer .hostname)
   fresh_kernel "path:$folder" "nixosConfigurations.\"$hostname\".config"
   build "path:$folder#nixosConfigurations.\"$hostname\".config.system.build.toplevel"
   system=$(readlink "$work/system")
@@ -863,10 +1057,8 @@ run() {
   git -C "$folder" init --quiet --initial-branch=main
   git -C "$folder" add --all
   # The settings of that small desktop belong to the person: a copy, nothing to undo when it is removed.
-  if [ "$(answer .preset)" = minimal ] && [ ! -e "$home/.config/umbriel" ]; then
-    own+=("$(created "$home/.config/umbriel")")
-    write_bare "$home/.config/umbriel"
-  fi
+  if "$bare"; then write_bare "$home/.config/umbriel"; fi
+  keep_wifi
   owner=$(awk -F: -v name="$username" '$1 == name { print $3 ":" $4 }' "$target/etc/passwd")
   # A kept home that is already theirs stays as it is: containers have files of other users in it.
   if [ "$before" = "${owner%:*}" ]; then chown -R "$owner" "${own[@]}"; else chown -R "${owner:?}" "$home"; fi
@@ -879,6 +1071,7 @@ run() {
     efibootmgr --quiet --create --disk "$(disk_of "$boot_dev")" --part "$number" --label NihilityOS \
       --loader '\EFI\systemd\systemd-bootx64.efi' || info "@warning boot-entry"
   fi
+  rm -f "$target/nix/$note_file"
   step "done"
 }
 
@@ -900,7 +1093,10 @@ detect_demo() {
       { path: "/dev/demo3", size: (250 * $gb), model: "Demo SSD 250 GB", transport: "sata", windows: false, linux: false, free: 0, parts: [] }
     ] | map(. + { id: .path, transport: (.transport // "nvme"), spinning: (.spinning // false), removable: false, table: "gpt", used: false } | .parts |= map(. + { id: .path, used: false }))'
   }
-  detect | jq '.uefi = true'
+  # NIHILITY_DEMO: what to show besides, as "unfinished risks fail".
+  detect | jq --arg show "${NIHILITY_DEMO:-}" '.uefi = true | .battery = null | .secureBoot = false | .hiddenDisks = 0 | .unfinished = null
+    | if $show | contains("risks") then .battery = 34 | .secureBoot = true | .hiddenDisks = 1 | .memory = 4 * 1073741824 else . end
+    | if $show | contains("unfinished") then .unfinished = { id: "demo", path: "/dev/demo1p3", mode: "beside", username: "yuna", hostname: "NihilityOS", preset: "custom", shell: "noctalia" } else . end'
 }
 
 room_demo() {
@@ -928,8 +1124,20 @@ demo() {
   write_config "$folder"
   sed 's/^/  /' "$folder/vars.nix"
   sleep 1
+  step prepare
+  sleep 2
   step download
+  printf '@size %d\n' $((19 * gib / 10))
   for percent in {1..99..2}; do
+    if [[ $percent = 61 && ${NIHILITY_DEMO:-} == *fail* ]]; then
+      info "error: unable to download 'https://cache.nixos.org/': Could not resolve hostname"
+      echo "@unfinished demo"
+      die download "the sources could not be downloaded"
+    elif [[ $percent = 31 && ${NIHILITY_DEMO:-} == *cut* ]]; then
+      echo "@waiting network"
+      sleep 6
+      echo "@waiting"
+    fi
     info "Demo: package $percent of 99"
     printf '@progress %d\n' "$percent"
     sleep "${NIHILITY_DEMO_SPEED:-0.25}"
@@ -960,6 +1168,12 @@ case $command in
     check_answers
     demo
     ;;
+  resume-demo)
+    answers=$(mktemp)
+    echo '{ "username": "yuna", "hostname": "NihilityOS", "timeZone": "Europe/Paris", "locale": "fr_FR.UTF-8", "keyboard": "fr", "preset": "custom", "shell": "noctalia", "cpu": "amd", "gpu": [], "profile": "desktop" }' > "$answers"
+    demo
+    ;;
+  forget-demo) ;;
   config)
     check_answers
     write_config "${3:?}"
@@ -977,8 +1191,13 @@ case $command in
     check_disk
     run
     ;;
+  resume | forget)
+    [ "$EUID" -eq 0 ] || die root "this must run as root"
+    [ -e /etc/nihility-live ] || [ "$disk_kind" = loop ] || die live "this only runs from the NihilityOS USB drive"
+    "$command" "$answers"
+    ;;
   *)
-    sed -n '3,9s/^# \{0,1\}//p' "$0" >&2
+    sed -n '3,11s/^# \{0,1\}//p' "$0" >&2
     exit 2
     ;;
 esac

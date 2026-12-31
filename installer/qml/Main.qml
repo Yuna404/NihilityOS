@@ -307,6 +307,7 @@ ApplicationWindow {
             visible: window.installing
             anchors { left: parent.left; right: parent.right; top: demo.visible ? demo.bottom : parent.top; bottom: parent.bottom }
             card: window.card
+            onAgain: installer.resume(installer.unfinished, window.password)
         }
     }
 }

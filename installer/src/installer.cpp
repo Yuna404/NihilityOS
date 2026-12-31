@@ -1,8 +1,10 @@
 #include "installer.h"
 
+#include <QClipboard>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QGuiApplication>
 #include <QHash>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -190,12 +192,7 @@ void Installer::start(const QVariantMap &answers, const QString &password)
 {
     if (m_run)
         return;
-    m_log.clear();
-    m_warnings.clear();
-    m_problem.clear();
-    m_step.clear();
-    m_progress = 0;
-
+    clear();
     QFile file(m_folder.filePath(u"answers.json"_s));
     if (!file.open(QIODevice::WriteOnly) || file.write(QJsonDocument(QJsonObject::fromVariantMap(answers)).toJson()) < 0) {
         m_problem = u"answers"_s;
@@ -204,7 +201,49 @@ void Installer::start(const QVariantMap &answers, const QString &password)
     }
     file.close();
 
-    m_run = command({ m_demo ? u"demo"_s : u"run"_s, file.fileName() });
+    launch({ m_demo ? u"demo"_s : u"run"_s, file.fileName() }, password);
+}
+
+void Installer::resume(const QString &id, const QString &password)
+{
+    if (m_run || id.isEmpty())
+        return;
+    clear();
+    launch({ m_demo ? u"resume-demo"_s : u"resume"_s, id }, password);
+}
+
+void Installer::forget(const QString &id)
+{
+    if (m_run || id.isEmpty())
+        return;
+    m_unfinished.clear();
+    QProcess *process = command({ m_demo ? u"forget-demo"_s : u"forget"_s, id });
+    connect(process, &QProcess::finished, this, [this, process] {
+        process->deleteLater();
+        detect();
+    });
+    connect(process, &QProcess::errorOccurred, process, &QObject::deleteLater);
+    process->start();
+}
+
+void Installer::clear()
+{
+    m_log.clear();
+    m_warnings.clear();
+    m_problem.clear();
+    m_unfinished.clear();
+    m_cause.clear();
+    m_step.clear();
+    m_progress = 0;
+    m_waiting = false;
+    m_downloadSize = 0;
+    emit stepChanged();
+    emit progressChanged();
+}
+
+void Installer::launch(const QStringList &arguments, const QString &password)
+{
+    m_run = command(arguments);
     m_run->setProcessChannelMode(QProcess::MergedChannels);
     connect(m_run, &QProcess::readyReadStandardOutput, this, [this] {
         while (m_run && m_run->canReadLine())
@@ -220,6 +259,11 @@ void Installer::start(const QVariantMap &answers, const QString &password)
         m_run = nullptr;
         if (!good && m_problem.isEmpty())
             m_problem = u"unknown"_s;
+        // The last "error:" of Nix is the closest to the reason. "Error:" is ours, and only says which step failed.
+        if (!good) {
+            const auto line = std::find_if(m_log.crbegin(), m_log.crend(), [](const QString &one) { return one.contains("error:"_L1) && !one.trimmed().endsWith(u':'); });
+            m_cause = line == m_log.crend() ? QString() : line->trimmed().left(300);
+        }
         setState(good ? u"done"_s : u"failed"_s);
     };
     connect(m_run, &QProcess::finished, this, finish);
@@ -249,6 +293,14 @@ void Installer::read(const QString &line)
         emit progressChanged();
     } else if (line.startsWith("@error "_L1)) {
         m_problem = value;
+    } else if (line == "@waiting"_L1 || line.startsWith("@waiting "_L1)) {
+        m_waiting = !value.isEmpty();
+        emit stepChanged();
+    } else if (line.startsWith("@size "_L1)) {
+        m_downloadSize = value.toDouble();
+        emit stepChanged();
+    } else if (line.startsWith("@unfinished "_L1)) {
+        m_unfinished = value;
     } else if (line.startsWith("@warning "_L1)) {
         m_warnings.append(value);
     } else {
@@ -257,6 +309,13 @@ void Installer::read(const QString &line)
             m_log.removeFirst();
         emit lineAdded(line);
     }
+}
+
+// For a chat or a forum, from the browser of the live system.
+void Installer::copyReport()
+{
+    const QString head = u"NihilityOS, installation: %1, step: %2, problem: %3\n%4\n\n"_s.arg(m_state, m_step, m_problem, m_facts.value(u"cards"_s).toStringList().join(u'\n'));
+    QGuiApplication::clipboard()->setText(head + m_log.mid(qMax(0, m_log.size() - 200)).join(u'\n'));
 }
 
 void Installer::backToQuestions()
