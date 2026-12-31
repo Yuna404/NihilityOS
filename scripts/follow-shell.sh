@@ -27,7 +27,7 @@ fi
 # ---- Qt Theme ---- #
 # This file is a copy that belongs to one shell: each one finds its own again.
 qt=${XDG_CONFIG_HOME:-$HOME/.config}/qtengine/config.json
-icons=$(sed -nE 's/.*"iconTheme"[[:space:]]*:[[:space:]]*"([^"]*)".*/\1/p' "$qt" 2> /dev/null | head -n 1 | sed -E 's/-dms-[0-9a-f]{8}$//' || true)
+icons=$(sed -nE 's/.*"iconTheme"[[:space:]]*:[[:space:]]*"([^"]*)".*/\1/p' "$qt" 2> /dev/null | head -n 1 | sed -E 's/-(dms|nihility)-[0-9a-f]{8}$//' || true)
 if [ -n "$before" ] && { [ -e "$qt.$SHELL_NAME" ] || [ -e "$config/qtengine/$SHELL_NAME.json" ]; }; then
   [ ! -e "$qt" ] || mv -T "$qt" "$qt.$before"
   [ ! -e "$qt.$SHELL_NAME" ] || mv -T "$qt.$SHELL_NAME" "$qt"

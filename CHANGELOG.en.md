@@ -1,5 +1,12 @@
 # What is new in NihilityOS
 
+## 31 décembre 2026 : dossiers aux couleurs avec Noctalia et mises à jour plus rapides
+### December 31, 2026: folders in color with Noctalia, and faster updates
+- The box "Folders in the colors of the wallpaper" of Nihility Customisation now works with Noctalia too. Your folders change with each wallpaper, and between dark and light.
+- It works with Papirus, Breeze, Adwaita, Tela and Colloid. The other themes keep their colors, and the page tells you.
+- Full looks keep this choice with Noctalia too.
+- Our applications and DMS now come already built. Your computer downloads them instead of compiling them, starting with the update after this one.
+
 ## 31 décembre 2026 : erreurs en clair, looks complets, réglages par jeu et limite de versions
 ### December 31, 2026: clear errors, full looks, settings per game and a limit on versions
 - When an installation or an update fails, our applications say why in simple words, and what to do. A mistake in your configuration is shown with its file and line.

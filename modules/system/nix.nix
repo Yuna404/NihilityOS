@@ -50,8 +50,9 @@
     download-buffer-size = 268435456;
 
     # ---- Binary Caches ---- #
-    # Packages already built by others, downloaded instead of compiled.
+    # Packages already built, downloaded instead of compiled. The first one is ours.
     substituters = [
+      "https://nihilityos.cachix.org"
       "https://nix-community.cachix.org"
       "https://nix-cache.duxlabs.dev"
       "https://cache.lantian.pub/lantian"
@@ -59,6 +60,7 @@
     ];
 
     trusted-public-keys = [
+      "nihilityos.cachix.org-1:MoM6f6Qd4t4KLwNmxzGFEhlBbEE1YUBBsBwIvbSftVY="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
