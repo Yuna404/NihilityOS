@@ -15,6 +15,7 @@
       pkgs.install-boot.override {
         inherit installer;
         limit = config.boot.loader.systemd-boot.configurationLimit;
+        esp = config.boot.loader.efi.efiSysMountPoint;
       };
   };
 

@@ -7,10 +7,11 @@
   gnugrep,
   installer,
   limit,
+  esp,
 }:
 
 let
-  # The version in use is not counted, it always stays: with 1, the menu has the new version and the one to go back to.
+  # The version in use and the chosen one always stay: with 0, the menu has nothing else.
   limits = [
     limit
   ]
@@ -19,6 +20,7 @@ let
     3
     2
     1
+    0
   ];
 
   # NixOS writes the limit inside its installer: one copy for each limit.
@@ -28,9 +30,9 @@ let
     newest='^    return configurations\[-configurationLimit:\]$'
     [ "$(grep -c "$line" "$builder")" = 1 ]
     [ "$(grep -c "$newest" "$builder")" = 1 ]
-    keep='    booted = os.path.realpath("\/run\/booted-system")\n'
-    keep+='    older = [c for c in configurations[:-configurationLimit] if os.path.realpath(system_dir(*c)) == booted]\n'
-    keep+='    return older + configurations[-configurationLimit:]'
+    keep='    stay = [os.path.realpath(p) for p in ("\/run\/booted-system", sys.argv[-1])]\n'
+    keep+='    return [c for place, c in enumerate(configurations, configurationLimit - len(configurations))\n'
+    keep+='            if place >= 0 or os.path.realpath(system_dir(*c)) in stay]'
     mkdir -p $out/builders
     for limit in ${toString limits}; do
       sed "s/$line/CONFIGURATION_LIMIT = int(\"$limit\")/; s/$newest/$keep/" "$builder" > $out/builders/$limit
@@ -45,7 +47,10 @@ let
       coreutils
       gnugrep
     ];
-    runtimeEnv.LIMITS = toString limits;
+    runtimeEnv = {
+      LIMITS = toString limits;
+      ESP = esp;
+    };
     text = builtins.readFile ../scripts/install-boot.sh;
   };
 in

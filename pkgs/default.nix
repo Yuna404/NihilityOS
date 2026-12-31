@@ -17,6 +17,7 @@ in
   install-boot = final.callPackage ./install-boot.nix {
     installer = null;
     limit = null;
+    esp = null;
   };
   keep-default-apps = final.callPackage ./keep-default-apps.nix { };
   nihilityos-shell = final.callPackage ./nihilityos-shell.nix { };
