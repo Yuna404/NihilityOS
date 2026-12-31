@@ -589,6 +589,7 @@
     }
   ],
   "lockScreenShowPowerActions": true,
+  "lockBeforeSuspend": true,
   "cursorSettings": {
     "theme": "phinger-cursors-dark",
     "size": 24,
