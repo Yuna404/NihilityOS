@@ -63,6 +63,8 @@ public:
     Q_INVOKABLE void resume(const QString &id, const QString &password);
     Q_INVOKABLE void forget(const QString &id);
     Q_INVOKABLE void copyReport();
+    // The address of a picture: a QR code that opens a new GitHub issue with the problem in it. Nothing is sent from here.
+    Q_INVOKABLE QString phoneCode();
     Q_INVOKABLE void backToQuestions();
     Q_INVOKABLE void reboot();
     Q_INVOKABLE QString log() const { return m_log.join(u'\n'); }

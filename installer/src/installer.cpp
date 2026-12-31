@@ -10,6 +10,8 @@
 #include <QJsonObject>
 #include <QTextStream>
 #include <QTimeZone>
+#include <QUrl>
+#include <QUrlQuery>
 #include <QtEndian>
 
 #include <algorithm>
@@ -328,6 +330,24 @@ void Installer::copyReport()
 {
     const QString head = u"NihilityOS, installation: %1, step: %2, problem: %3\n%4\n\n"_s.arg(m_state, m_step, m_problem, m_facts.value(u"cards"_s).toStringList().join(u'\n'));
     QGuiApplication::clipboard()->setText(head + m_log.mid(qMax(0, m_log.size() - 200)).join(u'\n'));
+}
+
+QString Installer::phoneCode()
+{
+    // The page is public. Only the names of our own steps and problems, and the graphics card: no text of the log,
+    // it can hold the name of the person or of the computer.
+    const QString body = u"Step: %1\nProblem: %2\nCard: %3\n\nWhat I saw: \n"_s.arg(m_step, m_problem, m_facts.value(u"cards"_s).toStringList().join(u", "_s).left(120));
+    QUrl url(u"https://github.com/Yuna404/NihilityOS/issues/new"_s);
+    QUrlQuery query;
+    query.addQueryItem(u"title"_s, u"Installation: %1 (%2)"_s.arg(m_problem, m_step));
+    query.addQueryItem(u"body"_s, QString::fromLatin1(QUrl::toPercentEncoding(body)));
+    url.setQuery(query);
+    const QString file = m_folder.filePath(u"code.svg"_s);
+    QProcess process;
+    process.start(u"qrencode"_s, { u"-t"_s, u"SVG"_s, u"-l"_s, u"L"_s, u"-m"_s, u"2"_s, u"-o"_s, file });
+    process.write(url.toEncoded());
+    process.closeWriteChannel();
+    return process.waitForFinished(3000) && process.exitCode() == 0 ? QUrl::fromLocalFile(file).toString() : QString();
 }
 
 void Installer::backToQuestions()
