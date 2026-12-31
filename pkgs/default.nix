@@ -14,6 +14,10 @@ in
   follow-shell = final.callPackage ./follow-shell.nix { };
   game-performance = final.callPackage ./game-performance.nix { };
   gpu-reset = final.callPackage ./gpu-reset.nix { };
+  install-boot = final.callPackage ./install-boot.nix {
+    installer = null;
+    limit = null;
+  };
   keep-default-apps = final.callPackage ./keep-default-apps.nix { };
   nihilityos-shell = final.callPackage ./nihilityos-shell.nix { };
   nvidia-gpu-watchdog = final.callPackage ./nvidia-gpu-watchdog.nix { };

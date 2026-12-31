@@ -281,8 +281,8 @@ record_optional_services() {
 
 stop_optional_services() {
   local svcs=()
-  if unit_loaded greetd.service; then
-    svcs+=(greetd.service)
+  if unit_loaded display-manager.service; then
+    svcs+=(display-manager.service)
   fi
   if [ "$had_lactd" -eq 1 ] && unit_loaded lactd.service; then
     svcs+=(lactd.service)
@@ -497,16 +497,22 @@ pci_remove_and_rescan() {
 }
 
 # ---- Login Screen ---- #
+# Niri draws the one of DMS, Noctalia has its own. The others come from Nihility Store: their session is enough.
+greeter_running() {
+  pgrep -x '[.]?(niri|quickshell|dms-greeter|noctalia-greete|umbriel)(-w.*)?' >/dev/null 2>&1 \
+    || loginctl list-sessions --no-legend 2>/dev/null | grep -qw greeter
+}
+
 start_and_verify_greeter() {
   local verify_since kerr i ready=0
   verify_since=$(date +%s)
 
-  if ! unit_loaded greetd.service; then
-    log "verification failed: greetd.service not loaded"
+  if ! unit_loaded display-manager.service; then
+    log "verification failed: display-manager.service not loaded"
     return 1
   fi
 
-  systemctl reset-failed greetd.service 2>/dev/null || true
+  systemctl reset-failed display-manager.service 2>/dev/null || true
   chvt 1 2>/dev/null || log "warning: chvt 1 failed"
 
   if [ "$had_persistenced" -eq 1 ] && unit_loaded nvidia-persistenced.service; then
@@ -529,14 +535,14 @@ start_and_verify_greeter() {
     fi
   fi
 
-  if ! systemctl start greetd.service; then
-    log "verification failed: greetd.service failed to start"
+  if ! systemctl start display-manager.service; then
+    log "verification failed: display-manager.service failed to start"
     return 1
   fi
 
   for i in 1 2 3 4 5 6 7 8; do
     sleep 1
-    if systemctl is-active --quiet greetd.service && pgrep -x 'niri|dms-greeter|quickshell' >/dev/null 2>&1; then
+    if systemctl is-active --quiet display-manager.service && greeter_running; then
       ready=1
       break
     fi
@@ -544,11 +550,11 @@ start_and_verify_greeter() {
   done
 
   if [ "$ready" -eq 0 ]; then
-    log "verification failed: greetd or compositor not running after 8s"
+    log "verification failed: login screen not running after 8s"
     return 1
   fi
 
-  kerr=$(journalctl -k --since "@$verify_since" -o cat 2>/dev/null | grep -E 'NV_ERR_RESET_REQUIRED|NVRM: Xid.* (79|119|120|154),|GPU has fallen off|niri\[[0-9]+\]: segfault' | head -n 5 || true)
+  kerr=$(journalctl -k --since "@$verify_since" -o cat 2>/dev/null | grep -E 'NV_ERR_RESET_REQUIRED|NVRM: Xid.* (79|119|120|154),|GPU has fallen off|(niri|noctalia-greete|umbriel)\[[0-9]+\]: segfault' | head -n 5 || true)
   if [ -n "$kerr" ]; then
     log "verification failed: new kernel GPU error after greeter start: $kerr"
     return 1
