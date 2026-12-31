@@ -13,7 +13,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Nihility Store, Center and Customisation. The name stays: installed computers use it.
+    # Nihility Store, Center, Customisation and Gaming. The name stays: installed computers use it.
     nihility-center = {
       url = "github:Yuna404/NihilityCenter";
       inputs.nixpkgs.follows = "nixpkgs";

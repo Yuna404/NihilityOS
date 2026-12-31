@@ -1,5 +1,11 @@
 # Nouveautés de NihilityOS
 
+## 31 décembre 2026 : Nihility Gaming
+- Nouvelle appli, Nihility Gaming. Page Proton : télécharge, mets à jour ou supprime Proton Wineland (celui qu'on conseille), CachyOS, GE et quelques autres. Steam, Heroic et Lutris les trouvent tout seuls.
+- Page Presets : nos réglages pour ta carte graphique, à coller dans un jeu ou à activer partout, avec Proton Wineland.
+- Une limite de FPS et un écran principal pour tous les jeux lancés avec Proton Wineland.
+- Page Variables : à quoi sert chacune, en mots simples, rangées par problème.
+
 ## 31 décembre 2026 : retour à une ancienne version et trou noir au démarrage
 - Page Mises à jour : la case « Versions » montre les versions gardées de ton système. Un bouton suffit pour revenir à l'une d'elles, et « Redémarre pour finir » s'affiche quand il le faut.
 - Les vieilles versions se suppriment aussi depuis là. Stockage garde juste un bouton pour y aller.
