@@ -13,13 +13,19 @@
     };
 
     # ---- Quality ---- #
-    # Everything plays at 96 kHz. A sound card limited to 48 kHz stays at 48 kHz.
-    extraConfig.pipewire."92-hires-audio"."context.properties" = {
-      "default.clock.rate" = 96000;
-      "default.clock.allowed-rates" = [ 96000 ];
-      "default.clock.quantum" = 512;
-      "default.clock.min-quantum" = 256;
-      "default.clock.max-quantum" = 2048;
+    # 48 kHz is what games, films and calls use. Music at 44.1 kHz or 96 kHz plays as it is, when nothing else plays.
+    extraConfig.pipewire."92-sample-rates"."context.properties" = {
+      "default.clock.rate" = 48000;
+      "default.clock.allowed-rates" = [
+        44100
+        48000
+        96000
+      ];
+
+      # The delay of the sound, in samples: 256 is 5 ms.
+      "default.clock.quantum" = 256;
+      "default.clock.min-quantum" = 128;
+      "default.clock.max-quantum" = 1024;
     };
   };
 }
