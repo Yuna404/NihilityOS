@@ -1,5 +1,10 @@
 # Nouveautés de NihilityOS
 
+## 31 décembre 2026 : Matugen avec Noctalia
+- Avec Noctalia, la page Matugen montre maintenant toute la liste, avec une recherche, pour activer ou désactiver chaque appli. C'est la même liste que dans les réglages de Noctalia.
+- Avec Noctalia, un ancien fichier de couleurs est remplacé sans copie. La page prévient avant.
+- Les applis pas encore installées montrent leur vraie icône, cherchée en ligne quand elle existe.
+
 ## 31 décembre 2026 : la page Matugen et des réparations
 - Nihility Customisation : nouvelle page Matugen, sous Animations. Choisis une appli et ses couleurs suivent le fond d'écran, avec 132 modèles sous DankMaterialShell. Avec Noctalia, un bouton ouvre sa propre page de modèles.
 - Rien n'est activé tout seul. Les scripts d'un modèle sont annoncés avant, et l'ancien fichier de couleurs revient quand tu le désactives.
