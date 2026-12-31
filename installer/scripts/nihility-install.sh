@@ -732,6 +732,8 @@ write_bare() {
   shell=$(answer .shell)
   install -D -m 644 "$starter/config.toml" "$1/config.toml"
   install -m 644 "$starter/apps-bare.toml" "$1/apps.toml"
+  # The Umbriel of nixpkgs is older, it does not have the window switcher.
+  sed -i 's/"window-switcher-hold all"/"window-focus-last"/' "$1/config.toml"
   case $shell in
     dms) sed -i 's/^autostart = \[/&"dms run", /' "$1/apps.toml" ;;
     noctalia) sed -i 's/^autostart = \[/&"noctalia", /' "$1/apps.toml" ;;
