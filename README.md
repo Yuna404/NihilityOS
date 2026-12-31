@@ -59,6 +59,7 @@ There is one branch, `main`. What is pushed there is what everybody gets, so try
 
 1. `nix flake update`, then try it on a computer: `nh os test -- --override-input nihilityos path:/the/folder`.
 2. Add what is new at the top of `CHANGELOG.md`. `## ` starts a version, `- ` a line. The titles must be different from each other.
+   Add the English text in `CHANGELOG.en.md`: the same `## ` title, copied as it is, then the English title after `### `. A version that is missing there is shown in French.
 3. Push. Nihility Center shows it to everyone.
 
 The computers already installed keep their old files, so:
