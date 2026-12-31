@@ -7,11 +7,11 @@
 
 {
   # ---- Base Apps ---- #
-  # The rest of the configuration needs these, so they are not in Nihility Center.
+  # The rest of the configuration needs these, so they are not in Nihility Store.
   home.packages =
     with pkgs;
     [ fastfetch ]
-    # Without a shell, the terminal and the launcher come from Nihility Center.
+    # Without a shell, the terminal and the launcher come from Nihility Store.
     ++ lib.optionals (vars.shell != "none") [
       flakes.underterm
       zed-editor

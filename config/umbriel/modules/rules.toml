@@ -25,10 +25,10 @@ default_floating_size_px = { width = 1270, height = 720 }
 
 [[window_rule]]
 match.app_id = [
-  "^nihility-center$",
+  "^nihility-[a-z]+$",
 ]
 match.title = [
-  "^Nihility Center$",
+  "^Nihility [A-Z][a-z]+$",
 ]
 
 default_floating = true
@@ -59,10 +59,10 @@ match.app_id = [
 opacity = 0.90
 blur = true
 
-# Its background also has a slider, in the gear menu of the app.
+# Its background also has a slider, in the gear menu of the apps.
 [[window_rule]]
 match.app_id = [
-  "^nihility-center$",
+  "^nihility-[a-z]+$",
 ]
 
 opacity = 0.90

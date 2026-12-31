@@ -8,9 +8,9 @@ files = ["~/.config/umbriel/apps.toml", "~/.config/umbriel/shell.toml"]
 [layout]
 gap = 8
 
-# Nihility Center lets the wallpaper through, blurred.
+# The Nihility apps let the wallpaper through, blurred.
 [[window_rule]]
-match.app_id = "^nihility-center$"
+match.app_id = "^nihility-[a-z]+$"
 opacity = 0.90
 blur = true
 blur_ignore_alpha = 0.01

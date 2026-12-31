@@ -25,7 +25,7 @@
   };
 
   # ---- Flatpak ---- #
-  # Nihility Center adds the apps. A Flatpak that is not in a list is uninstalled.
+  # Nihility Store adds the apps. A Flatpak that is not in a list is uninstalled.
   services.flatpak = {
     enable = true;
     uninstallUnmanaged = true;

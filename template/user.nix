@@ -2,7 +2,7 @@
 
 {
   # ---- Your Apps ---- #
-  # Nihility Center installs the simple apps. Write here the ones it cannot manage.
+  # Nihility Store installs the simple apps. Write here the ones it cannot manage.
   users.users.${vars.username}.packages =
     with pkgs;
     [

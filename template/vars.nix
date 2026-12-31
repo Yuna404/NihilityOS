@@ -13,7 +13,7 @@
 
   # ---- Desktop ---- #
   # The bar, the launcher and the login screen around Umbriel: "dms" or "noctalia".
-  # With "none", the whole desktop is chosen in Nihility Center.
+  # With "none", the whole desktop is chosen in Nihility Store.
   shell = "dms";
 
   # ---- Ready-Made Settings ---- #

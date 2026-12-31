@@ -2,7 +2,7 @@
 
 # NihilityOS
 
-A NixOS made for games, ready after one installation: CachyOS kernel, Steam, the drivers of your graphics card, and [Nihility Center](https://github.com/Yuna404/NihilityCenter) to manage everything from a window.
+A NixOS made for games, ready after one installation: CachyOS kernel, Steam, the drivers of your graphics card, and [the Nihility apps](https://github.com/Yuna404/NihilityCenter) to manage everything from a window.
 
 A young project, tried on very few computers. Copy your files somewhere else before you install it.
 
@@ -14,7 +14,7 @@ The system is the same in all three, only the desktop changes. The bar and the m
 | --- | --- |
 | Ready to use | Umbriel, the bar you chose, the Dux apps and every setting of NihilityOS |
 | My way | The same apps, with their own settings |
-| From nothing | Umbriel, foot, fuzzel and tuigreet, with or without a bar: you can replace them all in Nihility Center |
+| From nothing | Umbriel, foot, fuzzel and tuigreet, with or without a bar: you can replace them all in Nihility Store |
 
 ## Install
 
@@ -44,7 +44,7 @@ This repository is the system. Your computer only has a small hidden folder, `~/
 
 ## Updates
 
-In Nihility Center: Maintenance, Updates. Or in a terminal:
+In Nihility Center: Updates. Or in a terminal:
 
 ```
 nix flake update nihilityos --flake ~/.local/share/nihilityos

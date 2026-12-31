@@ -42,7 +42,7 @@
   ]
   # ---- Choices From vars.nix ---- #
   ++ map (name: ./gpu/${name}.nix) vars.gpu
-  # Without it, the desktop and the login screen come from Nihility Center.
+  # Without it, the desktop and the login screen come from Nihility Store.
   ++ lib.optionals (vars.shell != "none") [
     ./compositors/umbriel.nix
     ./shells/${vars.shell}.nix

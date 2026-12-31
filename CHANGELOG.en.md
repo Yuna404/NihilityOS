@@ -1,5 +1,12 @@
 # What is new in NihilityOS
 
+## 31 décembre 2026 : Nihility Center devient trois applis
+### December 31, 2026: Nihility Center becomes three applications
+- Nihility Store: find and install applications, flakes, AppImages, services and desktops.
+- Nihility Center: updates, backups, disk space and the state of the system.
+- Nihility Customisation: the settings of Niri and Umbriel, screens included.
+- They come by themselves with this update. Your applications, settings and shortcuts do not change, and each one can open the others.
+
 ## 31 décembre 2026 : régler Niri et Umbriel
 ### December 31, 2026: settings for Niri and Umbriel
 - Nihility Center: new category named after the running compositor, Niri or Umbriel. It sets the look, windows, window rules, keyboard and mouse, shortcuts, startup, screens, and all the other settings. Each change is checked by the compositor and can be undone.

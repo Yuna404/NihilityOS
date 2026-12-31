@@ -1,5 +1,11 @@
 # Nouveautés de NihilityOS
 
+## 31 décembre 2026 : Nihility Center devient trois applis
+- Nihility Store : trouver et installer des applis, des flakes, des AppImages, des services et des bureaux.
+- Nihility Center : les mises à jour, les sauvegardes, le stockage et l'état du système.
+- Nihility Customisation : les réglages de Niri et Umbriel, écrans compris.
+- Elles arrivent toutes seules avec cette mise à jour. Tes applis, tes réglages et tes raccourcis ne changent pas, et chaque appli peut ouvrir les autres.
+
 ## 31 décembre 2026 : régler Niri et Umbriel
 - Nihility Center : nouvelle catégorie au nom du compositeur ouvert, Niri ou Umbriel. On y règle l'apparence, les fenêtres, les règles de fenêtres, le clavier et la souris, les raccourcis, le démarrage, les écrans, et tous les autres réglages. Chaque changement est vérifié par le compositeur et peut être annulé.
 - Umbriel : le fond d'écran est flouté derrière Nihility Center sur les nouvelles installations. Sur un PC déjà installé, un bouton de la page Apparence l'active.

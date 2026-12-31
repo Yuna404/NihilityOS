@@ -13,6 +13,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Nihility Store, Center and Customisation. The name stays: installed computers use it.
+    nihility-center = {
+      url = "github:Yuna404/NihilityCenter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # ---- Desktop ---- #
     # This branch only moves once the package is in its cache: nothing to compile.
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
@@ -60,11 +66,6 @@
 
     # ---- Apps ---- #
     flatpak.url = "github:gmodena/nix-flatpak";
-
-    nihility-center = {
-      url = "github:Yuna404/NihilityCenter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     ardia = {
       url = "github:ardia-browser/ardia";

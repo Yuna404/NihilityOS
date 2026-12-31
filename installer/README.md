@@ -27,11 +27,11 @@ Secure Boot must be off on the computer to install.
 | --- | --- |
 | Ready to use | Umbriel, DMS, the Dux apps and every setting of NihilityOS |
 | My way | The same apps, with their own settings (`dotfiles = false`) |
-| From nothing | Umbriel, foot, fuzzel and tuigreet, written in the list of Nihility Center: they are replaced there (`shell = "none"`) |
+| From nothing | Umbriel, foot, fuzzel and tuigreet, written in the list of Nihility Store: they are replaced there (`shell = "none"`) |
 
 The installed configuration is hidden in `~/.local/share/nihilityos` and only holds the settings its preset uses, the system comes from this repository. Another preset or shell means installing again.
 
-The bar and the menus are DMS or Noctalia (`shell` in `vars.nix`). "From nothing" can also have none, and its shell is in the list of Nihility Center like the rest.
+The bar and the menus are DMS or Noctalia (`shell` in `vars.nix`). "From nothing" can also have none, and its shell is in the list of Nihility Store like the rest.
 
 Steam, LACT and OpenRGB are part of the system, in all three.
 
