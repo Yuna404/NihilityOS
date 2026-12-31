@@ -1,5 +1,10 @@
 # Nouveautés de NihilityOS
 
+## 31 décembre 2026 : réparation des mises à jour
+- L'erreur « home-manager » à la fin des mises à jour est réparée. Elle arrivait quand DMS changeait les icônes, et empêchait tes fichiers de se mettre à jour.
+- Quand une appli remplace un de nos fichiers, le sien est gardé avec `.hm-bak` à la fin de son nom, et ne bloque plus rien.
+- « Partir de rien » : Alt+Tab marche sur les nouvelles installations.
+
 ## 31 décembre 2026 : Nihility Customisation plus simple
 - Une règle de fenêtre peut avoir plusieurs applis, avec leurs noms et leurs icônes.
 - Nouvelle page Animations : la vitesse et le style des mouvements, à la place de « Tous les réglages ».
