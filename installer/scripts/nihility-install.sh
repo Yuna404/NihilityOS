@@ -1140,7 +1140,7 @@ detect_demo() {
     ] | map(. + { id: .path, transport: (.transport // "nvme"), spinning: (.spinning // false), removable: false, table: "gpt", used: false } | .parts |= map(. + { id: .path, used: false }))'
   }
   # NIHILITY_DEMO: what to show besides, as "unfinished risks fail".
-  detect | jq --arg show "${NIHILITY_DEMO:-}" '.uefi = true | .battery = null | .secureBoot = false | .hiddenDisks = 0 | .unfinished = null
+  detect | jq --arg show "${NIHILITY_DEMO:-}" '.uefi = true | .battery = null | .secureBoot = false | .hiddenDisks = 0 | .virtual = false | .unfinished = null
     | if $show | contains("risks") then .battery = 34 | .secureBoot = true | .hiddenDisks = 1 | .virtual = true | .memory = 4 * 1073741824 else . end
     | if $show | contains("unfinished") then .unfinished = { id: "demo", path: "/dev/demo1p3", mode: "beside", username: "yuna", hostname: "NihilityOS", preset: "custom", shell: "noctalia" } else . end'
 }
