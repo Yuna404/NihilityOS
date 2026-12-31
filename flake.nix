@@ -88,6 +88,9 @@
       # What template/flake.nix calls: the system of one computer, from its own files.
       lib.computer = import ./modules/computer.nix inputs;
 
+      # What scripts/fill-cache.sh builds once for everybody.
+      lib.cache = import ./modules/cache.nix inputs;
+
       packages.${system} = rec {
         # The part that works on the computer.
         nihility-install = pkgs.callPackage ./installer/nix/install.nix {

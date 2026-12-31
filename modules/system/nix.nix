@@ -22,7 +22,8 @@
     flake = "/home/${vars.username}/${vars.configDir}";
     clean = {
       enable = true;
-      extraArgs = "--keep-since 7d --keep 5";
+      # Never fewer than the number chosen in Nihility Center, which removes the others by itself.
+      extraArgs = "--keep-since 7d --keep $(sed 's/all/999/' /var/lib/nihility-center/keep 2>/dev/null || echo 5)";
     };
   };
 
