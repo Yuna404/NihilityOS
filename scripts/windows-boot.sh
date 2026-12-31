@@ -62,7 +62,7 @@ EOF
   fi
 
   if [ -d /sys/firmware/efi/efivars ]; then
-    uuid=$(lsblk -ndo PARTUUID "$(findmnt -nro SOURCE -t vfat --mountpoint "$esp")")
+    uuid=$(blkid -c /dev/null -s PARTUUID -o value "$(findmnt -nro SOURCE -t vfat --mountpoint "$esp")")
     "$EFIBOOTMGR" -v >"$work/entries"
     while read -r id; do
       "$EFIBOOTMGR" -q -b "$id" -B
@@ -126,14 +126,15 @@ if [ -f "$loader/Boot/BCD" ] && [ -f "$loader/Boot/bootmgfw.efi" ]; then
 fi
 
 # ---- Search ---- #
-# Looks for Windows on every internal NTFS disk.
+# Looks for Windows on every internal NTFS disk. blkid, as lsblk knows no formats during the installation.
 mkdir "$work/windows" "$work/tmp"
 export TMPDIR="$work/tmp"
 
 added=0
 while read -r dev; do
+  [ "$(lsblk -dnro RM "$dev")" = 0 ] || continue
   root=$(findmnt -nro TARGET -S "$dev" | head -n1 || true)
-  if [ -z "$root" ]; then
+  if [ ! -d "$root/Windows" ]; then
     mount -t ntfs3 -o ro "$dev" "$work/windows" 2>/dev/null || continue
     mounted=1
     root="$work/windows"
@@ -155,7 +156,7 @@ while read -r dev; do
     umount "$work/windows"
     mounted=0
   fi
-done < <(lsblk -lnpo PATH,FSTYPE,RM | awk '$2 == "ntfs" && $3 == "0" { print $1 }')
+done < <(blkid -c /dev/null -t TYPE=ntfs -o device)
 
 if [ "$added" -eq 1 ]; then
   configure_menu

@@ -5,7 +5,6 @@
   coreutils,
   diffutils,
   efibootmgr,
-  gawk,
   gnugrep,
   gnused,
   hivex,
@@ -18,7 +17,6 @@ writeShellApplication {
     bcd-sys
     coreutils
     diffutils
-    gawk
     gnugrep
     gnused
     hivex

@@ -851,6 +851,8 @@ run() {
   [ -n "$system" ] || die build "the system could not be built"
 
   step system
+  # windows-boot reads the Windows disks from inside the new system, where drivers can't be loaded.
+  modprobe ntfs3 2> /dev/null || true
   nixos-install --root "$target" --system "$system" --no-root-passwd --no-channel-copy || die system "the system could not be installed"
 
   step finish

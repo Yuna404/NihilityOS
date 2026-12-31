@@ -78,7 +78,8 @@ in
   # ---- Name ---- #
   system.nixos.distroName = "NihilityOS";
   networking.hostName = "nihility-live";
-  image.baseName = lib.mkForce "nihilityos-live-x86_64";
+  # The date tells two images apart on a USB drive.
+  image.baseName = lib.mkForce "nihilityos-live-${builtins.substring 0 12 self.lastModifiedDate}";
   isoImage = {
     volumeID = "NIHILITYOS";
     edition = "plasma6";
