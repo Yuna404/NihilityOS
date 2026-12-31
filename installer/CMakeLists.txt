@@ -14,6 +14,7 @@ qt_add_executable(nihility-installer
   src/theme.h
 )
 
+file(GLOB LOOKS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} data/look-*.jpg)
 file(GLOB QML_FILES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml)
 foreach(file ${QML_FILES})
   get_filename_component(name ${file} NAME)
@@ -22,7 +23,7 @@ endforeach()
 
 set_source_files_properties(qml/Tr.qml qml/Motion.qml qml/Brand.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
-qt_add_qml_module(nihility-installer URI NihilityInstaller QML_FILES ${QML_FILES} RESOURCES data/nihility.svg data/acheron.png)
+qt_add_qml_module(nihility-installer URI NihilityInstaller QML_FILES ${QML_FILES} RESOURCES data/nihility.svg data/acheron.png ${LOOKS})
 target_link_libraries(nihility-installer PRIVATE Qt6::Quick Qt6::QuickControls2 Qt6::Svg)
 
 include(GNUInstallDirs)
