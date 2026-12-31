@@ -15,7 +15,8 @@ libraries() {
 }
 
 # The games that are not finished: "<bytes done><tab><bytes in all><tab><name>".
-# StateFlags is a sum: 2 needs an update, 256 and 1024 and all from 65536 mean that Steam works on it.
+# StateFlags is a sum: 256, 1024 and all from 65536 mean that Steam works on it, or was paused in the middle.
+# 2 alone is an update that Steam keeps for later: it is not waited for.
 downloads() {
   local library
   libraries | sort -u | while IFS= read -r library; do
@@ -23,7 +24,7 @@ downloads() {
   done | awk -F'"' '
     function bit(n) { return int(flags / n) % 2 }
     function finish() {
-      if (seen && (bit(2) || bit(256) || bit(1024) || flags >= 65536)) printf "%.0f\t%.0f\t%s\n", done, all, name
+      if (seen && (bit(256) || bit(1024) || flags >= 65536)) printf "%.0f\t%.0f\t%s\n", done, all, name
       seen = flags = done = all = 0; name = ""
     }
     /^"AppState"/ { finish(); seen = 1 }
@@ -47,7 +48,7 @@ written() {
 # ---- Other Work ---- #
 # Turning off in the middle would lose something. Prints why.
 busy() {
-  if pgrep -x 'nh|nixos-rebuild.*|switch-to-confi|nix|nix-env|nix-build' > /dev/null \
+  if pgrep -x '[.]?(nh|nixos-rebuild.*|switch-to-conf.*|install-boot|nix|nix-env|nix-build)' > /dev/null \
     || pgrep -f '(^|/)flatpak( --[^ ]+)* (install|update|uninstall)' > /dev/null; then
     echo system
   elif pgrep -u "$UID" -f '(^|/)(legendary|gogdl|nile)( .*)? (install|update|download|repair|import)( |$)' > /dev/null; then
@@ -68,6 +69,8 @@ status() {
   written_now=$(written)
   why=$(busy)
 
+  # Steam was restarted: its count starts again.
+  [ "$written_now" -ge "$((${before%%|*} + 0))" ] || before=
   # Less than 20 MB since the last time is only the logs of Steam.
   if [ -z "$before" ] || [ "${list}" != "${before#*|}" ] || [ $((written_now - ${before%%|*})) -gt 20000000 ]; then
     moved=$now

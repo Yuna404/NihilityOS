@@ -73,6 +73,8 @@ lib.mkIf vars.bootRescue {
       Restart = "on-failure";
       RestartSec = 10;
     };
+    startLimitIntervalSec = 600;
+    startLimitBurst = 20;
     # The shell may not show the notifications yet: it is tried again until one does.
     script = ''
       told="$STATE_DIRECTORY/boot-rescue"

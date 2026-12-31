@@ -13,8 +13,8 @@ session() {
     systemctl is-active getty.target | grep -x active || true
     return
   fi
-  loginctl list-sessions --output=json 2> /dev/null \
-    | jq -r '[.[] | select(.seat == "seat0" and (.class == "greeter" or .class == "user")) | .session] | sort | join(" ")' || true
+  loginctl list-sessions --json=short 2> /dev/null \
+    | jq -r '[.[] | select(.seat == "seat0" and (.class | test("^(greeter|user)"))) | .session] | sort | join(" ")' || true
 }
 
 check() {
@@ -40,7 +40,7 @@ failed() {
 }
 
 report() {
-  local link booted='' number file newest=0
+  local link booted='' number file newest=0 since
   rm -f /run/nihilityos/boot-rescue
   for link in "$profiles"/system-*-link; do
     if [ "$(readlink -f "$link")" = "$(readlink -f "${BOOTED:-/run/booted-system}")" ]; then
@@ -53,12 +53,15 @@ report() {
   # Only a version newer than this one: someone may also have chosen an old one by hand.
   while IFS= read -r file; do
     number=$(sed -n 's/^version \([0-9][0-9]*\)$/\1/p' "$file")
-    if [ -n "$number" ] && [ "$number" -gt "$booted" ] && [ "$number" -gt "$newest" ]; then newest=$number; fi
+    if [ -n "$number" ] && [ "$number" -gt "$booted" ] && [ "$number" -gt "$newest" ]; then
+      newest=$number
+      since=$(stat -c %Y "$file")
+    fi
   done < <(failed)
   [ "$newest" -gt 0 ] || return 0
 
   mkdir -p /run/nihilityos
-  echo "$newest $booted" > /run/nihilityos/boot-rescue
+  echo "$newest $booted $since" > /run/nihilityos/boot-rescue
   echo "boot-rescue: version $newest did not start, back to version $booted"
 }
 
@@ -66,6 +69,8 @@ report() {
 retry() {
   local file
   while IFS= read -r file; do
+    # A new date: if it fails again, that is told again.
+    touch "$file"
     mv -T "$file" "${file%+0-*}+${TRIES:?}.conf"
     echo "One more chance: $(sed -n 's/^title //p' "${file%+0-*}+$TRIES.conf")"
   done < <(failed)
