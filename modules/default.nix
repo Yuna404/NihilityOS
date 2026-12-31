@@ -37,6 +37,7 @@
     ./gaming/steam.nix
     ./gaming/steam-theme.nix
     ./gaming/hardware.nix
+    ./gaming/good-night.nix
 
     # ---- Computer Type ---- #
     ./profiles/${vars.profile}.nix
