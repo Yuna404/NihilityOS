@@ -52,5 +52,6 @@ Questions {
             Choice { required property string modelData; width: (shells.width - 14 * (shells.names.length - 1)) / shells.names.length; height: 84; text: Tr.t("shell-" + modelData); detail: Tr.t("shellText-" + modelData); active: root.answers?.shell === modelData; onClicked: root.answers.shell = modelData }
         }
     }
+    Notice { width: parent.width; visible: installer.facts.virtual === true && root.answers?.shell === "dms"; tone: theme.colors.warning; text: Tr.t("riskVirtual") }
     Notice { width: parent.width; tone: theme.colors.second; icon: "game"; text: Tr.t("presetSame") }
 }

@@ -150,6 +150,9 @@ detect_risks() {
   done
   # NVMe disks that the RAID mode of Intel (RST) hides from Linux.
   hidden=$({ cat /sys/bus/pci/drivers/ahci/*/remapped_nvme 2> /dev/null || true; } | awk '{ sum += $1 } END { print sum + 0 }')
+  # Niri, which shows the login screen of DMS, wants a real graphics card.
+  virtual=false
+  ! systemd-detect-virt -q --vm 2> /dev/null || virtual=true
 }
 
 detect() {
@@ -157,7 +160,7 @@ detect() {
   detect_risks
   jq -n --arg cpu "$cpu" --arg profile "$profile" --arg amd "$amd" --arg intel "$intel" --arg nvidia "$nvidia" \
     --arg nvidiaBus "$nvidia_bus" --argjson disks "$(detect_disks)" \
-    --argjson battery "$battery" --argjson secureBoot "$secure" --argjson hiddenDisks "$hidden" --argjson unfinished "$(unfinished)" \
+    --argjson battery "$battery" --argjson secureBoot "$secure" --argjson hiddenDisks "$hidden" --argjson virtual "$virtual" --argjson unfinished "$(unfinished)" \
     --argjson uefi "$([ -d /sys/firmware/efi ] && echo true || echo false)" \
     --argjson memory "$(awk '/MemTotal/ { print $2 * 1024 }' /proc/meminfo)" \
     '$ARGS.named + { cards: $ARGS.positional }' --args "${cards[@]}"
@@ -1018,6 +1021,12 @@ run() {
     bare=true
     own+=("$(created "$home/.config/umbriel")")
   fi
+  # Only one welcome window: Nihility Hello, not the one of DMS too.
+  if [ "$(answer .shell)" = dms ] && [ "$(answer .preset)" != complete ] && [ ! -e "$home/.config/dms" ]; then
+    own+=("$(created "$home/.config/dms")")
+    mkdir -p "$home/.config/dms"
+    touch "$home/.config/dms/.firstlaunch"
+  fi
   write_config "$folder"
   nixos-generate-config --root "$target" --show-hardware-config > "$folder/hardware-configuration.nix"
   write_note
@@ -1118,7 +1127,7 @@ detect_demo() {
   }
   # NIHILITY_DEMO: what to show besides, as "unfinished risks fail".
   detect | jq --arg show "${NIHILITY_DEMO:-}" '.uefi = true | .battery = null | .secureBoot = false | .hiddenDisks = 0 | .unfinished = null
-    | if $show | contains("risks") then .battery = 34 | .secureBoot = true | .hiddenDisks = 1 | .memory = 4 * 1073741824 else . end
+    | if $show | contains("risks") then .battery = 34 | .secureBoot = true | .hiddenDisks = 1 | .virtual = true | .memory = 4 * 1073741824 else . end
     | if $show | contains("unfinished") then .unfinished = { id: "demo", path: "/dev/demo1p3", mode: "beside", username: "yuna", hostname: "NihilityOS", preset: "custom", shell: "noctalia" } else . end'
 }
 
