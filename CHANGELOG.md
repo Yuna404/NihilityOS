@@ -1,6 +1,8 @@
 # Nouveautés de NihilityOS
 
-## 31 décembre 2026 : réparation des mises à jour
+## 31 décembre 2026 : la page Matugen et des réparations
+- Nihility Customisation : nouvelle page Matugen, sous Animations. Choisis une appli et ses couleurs suivent le fond d'écran, avec 132 modèles sous DankMaterialShell. Avec Noctalia, un bouton ouvre sa propre page de modèles.
+- Rien n'est activé tout seul. Les scripts d'un modèle sont annoncés avant, et l'ancien fichier de couleurs revient quand tu le désactives.
 - L'erreur « home-manager » à la fin des mises à jour est réparée. Elle arrivait quand DMS changeait les icônes, et empêchait tes fichiers de se mettre à jour.
 - Quand une appli remplace un de nos fichiers, le sien est gardé avec `.hm-bak` à la fin de son nom, et ne bloque plus rien.
 - « Partir de rien » : Alt+Tab marche sur les nouvelles installations.
