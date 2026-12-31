@@ -1,5 +1,13 @@
 # What is new in NihilityOS
 
+## 31 décembre 2026 : Nihility Customisation plus simple
+### December 31, 2026: a simpler Nihility Customisation
+- A window rule can have several applications, with their names and icons.
+- New Animations page: the speed and the style of the movements, in place of "All settings".
+- Preview of the mouse pointers, those of `~/.icons` included.
+- Shortcuts sorted by theme, in simple words.
+- Icons in Startup, and screen scale down to 50%.
+
 ## 31 décembre 2026 : Nihility Center devient trois applis
 ### December 31, 2026: Nihility Center becomes three applications
 - Nihility Store: find and install applications, flakes, AppImages, services and desktops.

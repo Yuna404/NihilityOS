@@ -1,5 +1,12 @@
 # Nouveautés de NihilityOS
 
+## 31 décembre 2026 : Nihility Customisation plus simple
+- Une règle de fenêtre peut avoir plusieurs applis, avec leurs noms et leurs icônes.
+- Nouvelle page Animations : la vitesse et le style des mouvements, à la place de « Tous les réglages ».
+- Aperçu des curseurs, ceux de `~/.icons` compris.
+- Raccourcis rangés par thème, avec des mots simples.
+- Icônes dans Démarrage, et échelle des écrans jusqu'à 50 %.
+
 ## 31 décembre 2026 : Nihility Center devient trois applis
 - Nihility Store : trouver et installer des applis, des flakes, des AppImages, des services et des bureaux.
 - Nihility Center : les mises à jour, les sauvegardes, le stockage et l'état du système.
