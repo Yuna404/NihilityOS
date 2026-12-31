@@ -1,4 +1,4 @@
-<p align="center"><img src="installer/data/nihility-center-app.svg" width="112" alt=""></p>
+<p align="center"><img src="docs/logo.svg" width="112" alt=""></p>
 
 # NihilityOS
 
