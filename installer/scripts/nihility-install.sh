@@ -369,7 +369,8 @@ unfinished() {
 # Sets $note and the partitions from the id that detect gave.
 find_note() {
   local path
-  [[ $1 =~ ^[0-9a-f-]{36}$ ]] || die answers "the installation to go on with is not valid: $1"
+  # The second kind is the one of an MBR disk.
+  [[ $1 =~ ^([0-9a-f-]{36}|[0-9a-f]{8}-[0-9a-f]{2,})$ ]] || die answers "the installation to go on with is not valid: $1"
   path=$(readlink -f "$part/$1")
   [ -b "$path" ] || die disk-changed "the partition of this installation is not there any more"
   [ "$(lsblk -dnro TYPE "/dev/$(lsblk -dnro PKNAME "$path")")" = "$disk_kind" ] || die disk "$path is not on a disk that can be used"
@@ -389,7 +390,9 @@ forget() {
   disk=$(disk_of "$(readlink -f "$part/$root_id")")
   name=$(lsblk -dnro PARTLABEL "$boot")
   if [ "$mode" = beside ] && [ "$name" = NIHILITY-BOOT ] && [ "$(disk_of "$boot")" = "$disk" ] \
-    && [ "$(lsblk -dnro PARTLABEL "$part/$root_id")" = NihilityOS ] && [ -z "$(lsblk -dnro MOUNTPOINTS "$boot")" ]; then
+    && [ "$(lsblk -dnro PARTLABEL "$part/$root_id")" = NihilityOS ] && [ -z "$(lsblk -dnro MOUNTPOINTS "$boot")" ] \
+    && owns_boot "$part/$root_id" "$boot"; then
+    # The boot partition only goes when no other system started to use it.
     remove_partitions
     return
   fi
@@ -651,7 +654,7 @@ make_room() {
   step shrink
   info "$shrink gets smaller: $((shrink_size / gib)) GB are left to it. Do not turn off the computer."
   # A stop in the middle would break the other system.
-  trap '' INT TERM
+  trap '' INT TERM HUP
   case $shrink_type in
     ntfs)
       ntfsresize --no-action --no-progress-bar --size "$shrink_size" "$shrink" || die shrink "$shrink cannot get smaller"
@@ -681,7 +684,7 @@ make_room() {
   read_again
   size=$(blockdev --getsize64 "$shrink" 2> /dev/null || echo 0)
   [ "$size" = "$shrink_size" ] || die shrink "$shrink does not have the size it should"
-  trap 'exit 130' INT TERM
+  trap 'exit 130' INT TERM HUP
 }
 
 # Linux reads the partitions again: they are gone for a moment.
@@ -861,15 +864,22 @@ fresh_kernel() {
   export XDG_CACHE_HOME=$target/nix/installer-cache
   # The versions of today, not the ones of the USB drive.
   retry nix flake lock "$1" || die download "NihilityOS could not be downloaded"
-  nix build --no-link --store "$target" --extra-substituters 'auto?trusted=1' "$1#$2.system.modulesTree" && return
+  until nix build --no-link --store "$target" --extra-substituters 'auto?trusted=1' "$1#$2.system.modulesTree"; do
+    # Without a network, nothing says that the kernel is gone.
+    if online; then break; fi
+    wait_online || die download "the connection did not come back"
+  done
+  [ ! -e "$target/nix/store/$(basename "$(nix eval --raw "$1#$2.boot.kernelPackages.kernel.modules.outPath" 2> /dev/null || echo none)")" ] || return 0
   info "This version of the kernel is not online any more, taking the newest one."
   retry nix flake update nihilityos/nix-cachyos-kernel --flake "$1" || die download "the newest kernel could not be found"
 }
 
+list_packages() { nix build --dry-run --store "$target" "$1" > "$work/plan" 2>&1; }
+
 # Counts what Nix has to do, so the bar follows something real.
 build() {
   local flake=$1 total done=0 line percent=0 last=0
-  retry nix build --dry-run --store "$target" "$flake" > "$work/plan" 2>&1 || {
+  retry list_packages "$flake" || {
     cat "$work/plan" >&2
     die download "the sources could not be downloaded"
   }
@@ -879,8 +889,7 @@ build() {
   printf '@size %d\n' "$(sed -n 's/.*will be fetched (\([0-9.]*\) \([KMGT]\)iB download.*/\1\2/p' "$work/plan" | numfmt --from=iec 2> /dev/null || echo 0)"
 
   # The build stays in the store of the new system, the memory of the live system is too small for it.
-  # Each package is really on the disk before Nix counts it: after a power cut, the ones it has are whole.
-  retry nix build --store "$target" --option fsync-store-paths true --extra-substituters 'auto?trusted=1' --print-build-logs --log-format raw \
+  retry nix build --store "$target" --extra-substituters 'auto?trusted=1' --print-build-logs --log-format raw \
     --out-link "$work/system" "$flake" 2>&1 | while IFS= read -r line; do
     printf '%s\n' "$line"
     if [[ $line == "copying path "* || $line == "building '"* ]]; then
@@ -893,8 +902,8 @@ build() {
       fi
     fi
   done || {
-    # The version of today can be the broken one: going on takes the newest.
-    touch "$target/nix/nihility-refresh"
+    # The version of today can be the broken one: going on takes the newest. Not after a cut in the network.
+    if online; then touch "$target/nix/nihility-refresh"; else die download "the connection did not come back"; fi
     die build "the system could not be built"
   }
 }
@@ -954,7 +963,12 @@ cleanup() {
     # With a note, the partitions stay: the installation can go on from there.
     if [ "${noted:-false}" = true ]; then printf '@unfinished %s\n' "$(lsblk -dnro PARTUUID "$root_dev")"; elif [ "$mode" = beside ]; then remove_partitions; fi
   fi
-  [ -z "${work:-}" ] || rm -rf "$work"
+  if [ -n "${work:-}" ]; then
+    # The system that gets smaller can still be mounted in there: nothing is removed through it.
+    umount -l "$work/other" 2> /dev/null || true
+    umount -l "$work/boot" 2> /dev/null || true
+    rm -rf --one-file-system "$work" || true
+  fi
   exit "$status"
 }
 
@@ -977,7 +991,9 @@ begin() {
   mounted=false
   work=$(mktemp -d)
   trap cleanup EXIT
-  trap 'exit 130' INT TERM
+  trap 'exit 130' INT TERM HUP
+  # Each package is really on the disk before Nix counts it: after a power cut, the ones it has are whole.
+  export NIX_CONFIG="${NIX_CONFIG:-}"$'\n'"fsync-store-paths = true"
   if [ "$disk_kind" = disk ]; then
     systemd-inhibit --what=shutdown:sleep:idle:handle-lid-switch --who=NihilityOS --why="NihilityOS is being installed" sleep infinity > /dev/null 2>&1 < /dev/null &
     awake=$!
@@ -1037,6 +1053,10 @@ resume() {
   install_system
 }
 
+put_system() {
+  nixos-install --root "$target" --system "$system" --no-root-passwd --no-channel-copy "$@" || die system "the system could not be installed"
+}
+
 install_system() {
   local username hostname system number owner
   username=$(answer .username)
@@ -1049,7 +1069,7 @@ install_system() {
   step system
   # windows-boot reads the Windows disks from inside the new system, where drivers can't be loaded.
   modprobe ntfs3 2> /dev/null || true
-  nixos-install --root "$target" --system "$system" --no-root-passwd --no-channel-copy || die system "the system could not be installed"
+  put_system --no-bootloader
 
   step finish
   rm -rf "$target/nix/installer-cache"
@@ -1062,6 +1082,9 @@ install_system() {
   owner=$(awk -F: -v name="$username" '$1 == name { print $3 ":" $4 }' "$target/etc/passwd")
   # A kept home that is already theirs stays as it is: containers have files of other users in it.
   if [ "$before" = "${owner%:*}" ]; then chown -R "$owner" "${own[@]}"; else chown -R "${owner:?}" "$home"; fi
+
+  # Last: until here the disk does not start, so a cut never leaves a system without its password.
+  put_system
 
   # The firmware needs a line of its own, the disk can already have the one of Windows.
   if [ "$disk_kind" = disk ]; then

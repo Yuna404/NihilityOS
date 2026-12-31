@@ -35,12 +35,28 @@ Questions {
             }
             Row {
                 spacing: 10
-                PushButton { id: carryOn; text: Tr.t("carryOn"); enabled: installer.online && secret.text !== "" && secret.text === secret2.text; onClicked: { root.answers.password = secret.text; installer.resume(root.unfinished.id, secret.text); } }
+                PushButton { id: carryOn; text: Tr.t("carryOn"); enabled: installer.online && !installer.detecting && secret.text !== "" && secret.text === secret2.text; onClicked: { root.answers.password = secret.text; installer.resume(root.unfinished.id, secret.text); } }
                 PushButton { kind: "soft"; text: Tr.t("startOver"); enabled: !installer.detecting; onClicked: installer.forget(root.unfinished.id) }
             }
         }
     }
 
+    // What often spoils an installation. "Look again" once it is fixed.
+    Repeater {
+        model: installer.detecting ? [] : [
+            installer.facts.secureBoot ? { text: Tr.t("riskSecureBoot"), tone: theme.colors.danger } : null,
+            (installer.facts.battery ?? null) !== null ? { text: Tr.t("riskBattery").arg(installer.facts.battery), tone: theme.colors.warning } : null,
+            (installer.facts.hiddenDisks ?? 0) > 0 ? { text: Tr.t("riskHidden"), tone: theme.colors.warning } : null,
+            (installer.facts.memory ?? 1e12) < 6.5 * 1073741824 ? { text: Tr.t("riskMemory"), tone: theme.colors.warning } : null
+        ].filter(one => one)
+        Notice {
+            required property var modelData
+            width: parent?.width ?? 0
+            tone: modelData.tone
+            text: modelData.text
+            PushButton { kind: "soft"; text: Tr.t("refresh"); onClicked: installer.detect() }
+        }
+    }
     Section { text: Tr.t("chooseLanguage") }
     Row {
         width: parent.width
@@ -77,22 +93,6 @@ Questions {
         visible: !installer.detecting && installer.facts.uefi === false
         tone: theme.colors.danger
         text: Tr.t("noUefi")
-    }
-    // What often spoils an installation. "Look again" once it is fixed.
-    Repeater {
-        model: installer.detecting ? [] : [
-            installer.facts.secureBoot ? { text: Tr.t("riskSecureBoot"), tone: theme.colors.danger } : null,
-            (installer.facts.battery ?? null) !== null ? { text: Tr.t("riskBattery").arg(installer.facts.battery), tone: theme.colors.warning } : null,
-            (installer.facts.hiddenDisks ?? 0) > 0 ? { text: Tr.t("riskHidden"), tone: theme.colors.warning } : null,
-            (installer.facts.memory ?? 1e12) < 6.5 * 1073741824 ? { text: Tr.t("riskMemory"), tone: theme.colors.warning } : null
-        ].filter(one => one)
-        Notice {
-            required property var modelData
-            width: parent?.width ?? 0
-            tone: modelData.tone
-            text: modelData.text
-            PushButton { kind: "soft"; text: Tr.t("refresh"); onClicked: installer.detect() }
-        }
     }
     Timer { interval: 5000; repeat: true; running: !installer.online; onTriggered: installer.checkNetwork() }
 }

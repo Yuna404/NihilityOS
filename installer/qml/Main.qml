@@ -66,14 +66,15 @@ ApplicationWindow {
     readonly property var room: installer.room
     readonly property bool besideGood: !installer.looking && (room.most ?? 0) >= (room.least ?? needed)
     readonly property bool shrinks: mode === "beside" && besideGood && (room.part ?? null) !== null && size > room.part.after
+    readonly property bool diskReady: mode === "manual" ? rootPart !== null && bootPart !== null : disk !== null && (mode === "erase" || mode === "beside" && besideGood || mode === "replace" && replaced !== null)
     readonly property var ready: ({
         "welcome": installer.online && (facts.uefi ?? false),
         "region": true,
         "account": usernameGood && hostnameGood && password !== "" && password === password2,
         "machine": true,
         "preset": true,
-        "disk": mode === "manual" ? rootPart !== null && bootPart !== null : disk !== null && (mode === "erase" || mode === "beside" && besideGood || mode === "replace" && replaced !== null),
-        "summary": accepted || mode === "beside" && !shrinks
+        "disk": diskReady,
+        "summary": diskReady && !installer.detecting && (accepted || mode === "beside" && !shrinks)
     })
 
     // ---- Pages ---- //
@@ -308,6 +309,8 @@ ApplicationWindow {
             anchors { left: parent.left; right: parent.right; top: demo.visible ? demo.bottom : parent.top; bottom: parent.bottom }
             card: window.card
             onAgain: installer.resume(installer.unfinished, window.password)
+            // The disk changed: this question first. A resumed installation never had the others.
+            onOver: { window.accepted = false; window.page = window.furthest === "summary" ? "disk" : "welcome"; }
         }
     }
 }

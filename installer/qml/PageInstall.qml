@@ -7,6 +7,7 @@ Item {
     property string card: "other"
     property bool showLog: false
     signal again // goes on with what was cut
+    signal over // back to the questions
     // How much of the whole time each step takes, about.
     readonly property var weights: ({ "shrink": [0, 0.01], "disk": [0.01, 0.02], "config": [0.02, 0.03], "prepare": [0.03, 0.06], "download": [0.06, 0.88], "system": [0.88, 0.98], "finish": [0.98, 1], "done": [1, 1] })
     readonly property var part: weights[installer.step] ?? [0, 0]
@@ -84,7 +85,7 @@ Item {
                 visible: root.failed
                 kind: root.canGoOn ? "soft" : "primary"
                 text: Tr.t(root.canGoOn ? "startOver" : "toQuestions")
-                onClicked: { const id = installer.unfinished; installer.backToQuestions(); if (id !== "") installer.forget(id); else installer.detect(); }
+                onClicked: { const id = installer.unfinished; installer.backToQuestions(); root.over(); if (id !== "") installer.forget(id); else installer.detect(); }
             }
             PushButton { id: copy; property bool copied: false; visible: root.failed; kind: "soft"; text: Tr.t(copied ? "copied" : "copyReport"); onClicked: { installer.copyReport(); copied = true; } onVisibleChanged: copied = false }
             PushButton { kind: "soft"; text: Tr.t(root.showLog ? "hideDetails" : "details"); onClicked: root.showLog = !root.showLog }

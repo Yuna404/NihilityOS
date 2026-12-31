@@ -190,7 +190,7 @@ void Installer::reboot()
 // ---- Installation ---- //
 void Installer::start(const QVariantMap &answers, const QString &password)
 {
-    if (m_run)
+    if (m_run || m_detecting)
         return;
     clear();
     QFile file(m_folder.filePath(u"answers.json"_s));
@@ -206,23 +206,33 @@ void Installer::start(const QVariantMap &answers, const QString &password)
 
 void Installer::resume(const QString &id, const QString &password)
 {
-    if (m_run || id.isEmpty())
+    if (m_run || m_detecting || id.isEmpty())
         return;
     clear();
+    // It can be tried again, unless the script says that there is nothing left.
+    m_unfinished = id;
     launch({ m_demo ? u"resume-demo"_s : u"resume"_s, id }, password);
 }
 
 void Installer::forget(const QString &id)
 {
-    if (m_run || id.isEmpty())
+    if (m_run || m_detecting || id.isEmpty())
         return;
     m_unfinished.clear();
+    // Nothing else starts until the disks are read again.
+    m_detecting = true;
+    emit factsChanged();
     QProcess *process = command({ m_demo ? u"forget-demo"_s : u"forget"_s, id });
-    connect(process, &QProcess::finished, this, [this, process] {
+    const auto finish = [this, process] {
         process->deleteLater();
+        m_detecting = false;
         detect();
+    };
+    connect(process, &QProcess::finished, this, finish);
+    connect(process, &QProcess::errorOccurred, this, [finish](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart)
+            finish();
     });
-    connect(process, &QProcess::errorOccurred, process, &QObject::deleteLater);
     process->start();
 }
 
@@ -259,6 +269,8 @@ void Installer::launch(const QStringList &arguments, const QString &password)
         m_run = nullptr;
         if (!good && m_problem.isEmpty())
             m_problem = u"unknown"_s;
+        if (m_problem == "disk-changed"_L1)
+            m_unfinished.clear();
         // The last "error:" of Nix is the closest to the reason. "Error:" is ours, and only says which step failed.
         if (!good) {
             const auto line = std::find_if(m_log.crbegin(), m_log.crend(), [](const QString &one) { return one.contains("error:"_L1) && !one.trimmed().endsWith(u':'); });
