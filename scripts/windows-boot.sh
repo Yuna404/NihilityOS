@@ -12,6 +12,10 @@ if [ -e "$loader" ]; then
   existed=1
 fi
 
+# ---- Installation ---- #
+# There, only the USB drive's system knows which format each disk has. lsblk and bcd-sys need it.
+[ -e /run/udev ] || ln -s /proc/1/root/run/udev /run/udev || true
+
 # ---- Files ---- #
 # The boot partition is only written when something changed.
 replace_file() {
@@ -62,7 +66,7 @@ EOF
   fi
 
   if [ -d /sys/firmware/efi/efivars ]; then
-    uuid=$(blkid -c /dev/null -s PARTUUID -o value "$(findmnt -nro SOURCE -t vfat --mountpoint "$esp")")
+    uuid=$(lsblk -ndo PARTUUID "$(findmnt -nro SOURCE -t vfat --mountpoint "$esp")")
     "$EFIBOOTMGR" -v >"$work/entries"
     while read -r id; do
       "$EFIBOOTMGR" -q -b "$id" -B
@@ -126,15 +130,14 @@ if [ -f "$loader/Boot/BCD" ] && [ -f "$loader/Boot/bootmgfw.efi" ]; then
 fi
 
 # ---- Search ---- #
-# Looks for Windows on every internal NTFS disk. blkid, as lsblk knows no formats during the installation.
+# Looks for Windows on every internal NTFS disk.
 mkdir "$work/windows" "$work/tmp"
 export TMPDIR="$work/tmp"
 
 added=0
 while read -r dev; do
-  [ "$(lsblk -dnro RM "$dev")" = 0 ] || continue
   root=$(findmnt -nro TARGET -S "$dev" | head -n1 || true)
-  if [ ! -d "$root/Windows" ]; then
+  if [ -z "$root" ]; then
     mount -t ntfs3 -o ro "$dev" "$work/windows" 2>/dev/null || continue
     mounted=1
     root="$work/windows"
@@ -156,7 +159,7 @@ while read -r dev; do
     umount "$work/windows"
     mounted=0
   fi
-done < <(blkid -c /dev/null -t TYPE=ntfs -o device)
+done < <(lsblk -lnpo PATH,FSTYPE,RM | awk '$2 == "ntfs" && $3 == "0" { print $1 }')
 
 if [ "$added" -eq 1 ]; then
   configure_menu
