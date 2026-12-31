@@ -1021,7 +1021,6 @@ run() {
     bare=true
     own+=("$(created "$home/.config/umbriel")")
   fi
-  # Only one welcome window: Nihility Hello, not the one of DMS too.
   if [ "$(answer .shell)" = dms ] && [ "$(answer .preset)" != complete ] && [ ! -e "$home/.config/dms" ]; then
     own+=("$(created "$home/.config/dms")")
     mkdir -p "$home/.config/dms"
@@ -1062,6 +1061,20 @@ resume() {
   install_system
 }
 
+# Only one welcome window at the first start: Nihility Hello. DMS opens two of its own, its tour and its news.
+# Not in a /home that was kept: there these files are the ones of the person.
+quiet_dms() {
+  local dir=$home/.config/dms version
+  [ "$(answer .shell)" = dms ] || return 0
+  if [ "$(answer .preset)" = complete ]; then
+    dir=$folder/config/dms
+    touch "$dir/.firstlaunch"
+  fi
+  [ -O "$dir/.firstlaunch" ] || return 0
+  version=$(cat "$target$1"/share/quickshell/dms/VERSION 2> /dev/null || true)
+  [[ ! $version =~ ^v?([0-9]+\.[0-9]+) ]] || touch "$dir/.changelog-${BASH_REMATCH[1]}"
+}
+
 put_system() {
   nixos-install --root "$target" --system "$system" --no-root-passwd --no-channel-copy "$@" || die system "the system could not be installed"
 }
@@ -1087,6 +1100,7 @@ install_system() {
   git -C "$folder" add --all
   # The settings of that small desktop belong to the person: a copy, nothing to undo when it is removed.
   if "$bare"; then write_bare "$home/.config/umbriel"; fi
+  quiet_dms "$(nix path-info --store "$target" --recursive "$system" | grep -m 1 -E -- '-dms-shell-[0-9][^/]*$' || true)"
   keep_wifi
   owner=$(awk -F: -v name="$username" '$1 == name { print $3 ":" $4 }' "$target/etc/passwd")
   # A kept home that is already theirs stays as it is: containers have files of other users in it.
