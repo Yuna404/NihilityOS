@@ -6,6 +6,8 @@ Item {
     id: root
     property string card: "other"
     property bool showLog: false
+    property bool game: false
+    readonly property bool playing: game && !showLog && installer.state === "running"
     signal again // goes on with what was cut
     signal over // back to the questions
     // How much of the whole time each step takes, about.
@@ -35,13 +37,15 @@ Item {
 
     Column {
         id: top
-        anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: root.showLog ? 24 : Math.max(24, (root.height - 560) / 2) }
+        anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: root.showLog ? 24 : root.playing ? 24 : Math.max(24, (root.height - 560) / 2) }
         width: Math.min(700, root.width - 80)
         spacing: 16
         Behavior on anchors.topMargin { NumberAnimation { duration: Motion.normal; easing { type: Easing.BezierSpline; bezierCurve: Motion.standard } } }
 
-        // The black hole breathes while it works.
+        // The black hole breathes while it works. In the game, it is in the middle of the orbits.
+        Game { width: parent.width; height: Math.min(400, root.height - 300); visible: root.playing; stops: Brand.stops(root.card) }
         Image {
+            visible: !root.playing
             anchors.horizontalCenter: parent.horizontalCenter
             width: root.showLog ? 90 : 170
             height: width
@@ -88,6 +92,7 @@ Item {
                 onClicked: { const id = installer.unfinished; installer.backToQuestions(); root.over(); if (id !== "") installer.forget(id); else installer.detect(); }
             }
             PushButton { id: copy; property bool copied: false; visible: root.failed; kind: "soft"; text: Tr.t(copied ? "copied" : "copyReport"); onClicked: { installer.copyReport(); copied = true; } onVisibleChanged: copied = false }
+            PushButton { visible: installer.state === "running"; kind: "soft"; text: Tr.t(root.game ? "stopPlaying" : "play"); onClicked: { root.game = !root.game; root.showLog = false; } }
             PushButton { kind: "soft"; text: Tr.t(root.showLog ? "hideDetails" : "details"); onClicked: root.showLog = !root.showLog }
         }
     }
