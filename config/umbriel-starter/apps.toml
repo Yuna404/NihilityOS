@@ -1,6 +1,6 @@
 # What opens with the session, and your apps. Read by config.toml.
 [general]
-autostart = ["nihility-center"]
+autostart = ["nihility-hello --first"]
 
 [keybinds]
 "Mod+Return" = { action = "spawn underterm", repeat = false }

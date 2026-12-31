@@ -15,7 +15,7 @@ files = ["~/.config/umbriel/shell.toml", "~/.config/umbriel/themes/umbriel.toml"
 
 # ---- General ---- #
 [general]
-autostart = []
+autostart = ["nihility-hello --first"]
 xwayland_native_resolution = true
 focus_on_activate = true
 show_cheatsheet = false
