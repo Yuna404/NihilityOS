@@ -10,6 +10,8 @@
 - If NihilityOS is already installed, it does not open by itself: it is in the launcher.
 - Nihility Center: a Default apps page. Choose what opens your pictures, videos, PDFs..., or go extension by extension.
 - Nihility Gaming: a Graphics cache page shows the room taken by the shaders of your graphics card and of each game of Steam, and a button empties them. Your games will stutter while they make them again.
+- The cards, the popups and the menus of our applications let a little of the wallpaper show, blurred. The more transparency you set in the gear, the more it shows; at 0 %, everything stays solid.
+- The menus no longer go past the edge of the window.
 
 ## 31 décembre 2026 : des Proton toujours à jour
 ### December 31, 2026: Protons always up to date

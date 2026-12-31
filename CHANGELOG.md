@@ -9,6 +9,8 @@
 - Si NihilityOS est déjà installé, elle ne s'ouvre pas toute seule : elle est dans le lanceur d'applis.
 - Nihility Center : une page Applis par défaut. Choisis ce qui ouvre tes images, vidéos, PDF..., ou extension par extension.
 - Nihility Gaming : une page Cache graphique montre la place prise par les shaders de ta carte graphique et de chaque jeu Steam, et un bouton les vide. Tes jeux auront des stutters le temps de les refaire.
+- Les cartes, les pop-ups et les menus de nos applis laissent voir un peu du fond d'écran, flouté. Plus tu montes la transparence dans la roue, plus ça se voit ; à 0 %, tout reste plein.
+- Les menus ne sortent plus de la fenêtre.
 
 ## 31 décembre 2026 : des Proton toujours à jour
 - Nihility Gaming : « Dernière version » installe le Proton le plus récent, dans l'édition que tu choisis (v3 par exemple). Tu le choisis une seule fois dans Steam, il se met à jour tout seul à l'ouverture de Nihility Gaming.

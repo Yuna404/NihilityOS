@@ -476,11 +476,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798714551,
-        "narHash": "sha256-shBv/IAzzGq/iM5kkVXlX6Yxcohd9cNaeSJoQweK5bw=",
+        "lastModified": 1798716743,
+        "narHash": "sha256-cPS1YFYne7McOojEzMnyh9yClXTdCmrx8g4RYyv/u/E=",
         "owner": "Yuna404",
         "repo": "NihilityCenter",
-        "rev": "4f9ba833923c7201b362f8e6b2cedc67143df2e3",
+        "rev": "eab36a52d3d850f2b575c58263c613c2c3799e29",
         "type": "github"
       },
       "original": {
