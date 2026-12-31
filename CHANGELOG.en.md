@@ -1,13 +1,18 @@
 # What is new in NihilityOS
 
-## 31 décembre 2026 : erreurs en clair, réglages par jeu et limite de versions
-### December 31, 2026: clear errors, settings per game and a limit on versions
+## 31 décembre 2026 : erreurs en clair, looks complets, réglages par jeu et limite de versions
+### December 31, 2026: clear errors, full looks, settings per game and a limit on versions
 - When an installation or an update fails, our applications say why in simple words, and what to do. A mistake in your configuration is shown with its file and line.
 - "Copy the report" prepares a text to ask for help: the error, the versions and your graphics card. Your name and your home folder are taken out. Read it before you send it.
 - Nihility Center, Updates page: choose how many versions stay at most (3, 5, 10 or all). The oldest ones leave by themselves; the one in use and the one before always stay.
 - A small message tells you when an update is available, only once for each version. A click opens the page. Turn it off from the message or from the gear.
 - Nihility Gaming: a Games page shows your Steam games with their banner. Click a game to give it its own preset or FPS limit, without touching anything in Steam. It works with Proton Wineland.
 - On a desktop computer, the performance mode can now turn on only in game: Nihility Gaming, Presets, Power of the PC. If you change nothing, it stays on all the time, as before.
+- Nihility Customisation: a Folders page. Choose the theme of the folders and icons of your whole PC, with a preview of each. Twelve more install in one click.
+- With DMS, a box gives the folders the colors of the wallpaper. Your choice stays when you go from DMS to Noctalia.
+- Nihility Customisation: a Full looks page. Give your look a name (wallpaper, colors, folders, cursor, spaces and animations), put it back in one click, or return to the one before.
+- Share a look as a file: your friend opens it in the same page. Your screens, shortcuts and apps are not in it, and the file cannot run anything.
+- A look made with DMS also opens with Noctalia, and the same between Umbriel and Niri: what you do not have is left out, and the page tells you.
 - Sound: 48 kHz by default, so fewer conversions. Music at 44.1 or 96 kHz keeps its real format when nothing else plays.
 - When an application crashes, NihilityOS keeps a trace on your computer, 500 MB at most and for two weeks. It helps to find bugs.
 
