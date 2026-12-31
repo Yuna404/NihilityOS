@@ -1,5 +1,16 @@
 # What is new in NihilityOS
 
+## 31 décembre 2026 : erreurs en clair, réglages par jeu et limite de versions
+### December 31, 2026: clear errors, settings per game and a limit on versions
+- When an installation or an update fails, our applications say why in simple words, and what to do. A mistake in your configuration is shown with its file and line.
+- "Copy the report" prepares a text to ask for help: the error, the versions and your graphics card. Your name and your home folder are taken out. Read it before you send it.
+- Nihility Center, Updates page: choose how many versions stay at most (3, 5, 10 or all). The oldest ones leave by themselves; the one in use and the one before always stay.
+- A small message tells you when an update is available, only once for each version. A click opens the page. Turn it off from the message or from the gear.
+- Nihility Gaming: a Games page shows your Steam games with their banner. Click a game to give it its own preset or FPS limit, without touching anything in Steam. It works with Proton Wineland.
+- On a desktop computer, the performance mode can now turn on only in game: Nihility Gaming, Presets, Power of the PC. If you change nothing, it stays on all the time, as before.
+- Sound: 48 kHz by default, so fewer conversions. Music at 44.1 or 96 kHz keeps its real format when nothing else plays.
+- When an application crashes, NihilityOS keeps a trace on your computer, 500 MB at most and for two weeks. It helps to find bugs.
+
 ## 31 décembre 2026 : DMS ou Noctalia, Nihility Hello, applis par défaut et cache graphique
 ### December 31, 2026: DMS or Noctalia, Nihility Hello, default apps and graphics cache
 - Nihility Customisation: a DMS / Noctalia button under the name of the application. It changes the bar, the menus, the login screen and the shortcuts, then you restart the computer.

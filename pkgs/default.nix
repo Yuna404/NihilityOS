@@ -12,6 +12,7 @@ in
   config-backup = final.callPackage ./config-backup.nix { };
   disk-automount = final.callPackage ./disk-automount.nix { };
   follow-shell = final.callPackage ./follow-shell.nix { };
+  game-performance = final.callPackage ./game-performance.nix { };
   gpu-reset = final.callPackage ./gpu-reset.nix { };
   keep-default-apps = final.callPackage ./keep-default-apps.nix { };
   nihilityos-shell = final.callPackage ./nihilityos-shell.nix { };
