@@ -41,7 +41,7 @@
     extraArgs = [
       "-g"
       "--avoid"
-      "^[.]?(niri|umbriel|dms|dfiles|luciole|dcal|pipewire|pipewire-pulse|wireplumber|dbus-broker|greetd)(-wrap.*)?$"
+      "^[.]?(niri|umbriel|dms|noctalia|quickshell|dfiles|luciole|dcal|pipewire|pipewire-pulse|wireplumber|dbus-broker|greetd)(-w.*)?$"
     ];
   };
 }
