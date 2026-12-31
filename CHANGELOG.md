@@ -1,5 +1,18 @@
 # Nouveautés de NihilityOS
 
+## 1er janvier 2027 : installations plus sûres, démarrage qui ne se bloque plus et verrouillage en veille
+- Une petite partition de démarrage pleine ne bloque plus les mises à jour : les plus vieilles versions quittent le menu de démarrage. Celle que tu utilises reste toujours.
+- Nihility Store : une installation continue même si tu fermes la fenêtre. Sans internet, la page te dit quoi faire et garde un bouton Réessayer.
+- Nihility Customisation : un look complet revient en entier, dossiers de DMS compris.
+- Nihility Center : le ménage ne propose plus de supprimer les données d'une appli que tu utilises encore. Les mails, mots de passe et portefeuilles ne sont jamais cochés d'avance.
+- « Copier le rapport » cache plus d'infos privées, sans cacher l'erreur.
+- L'installateur peut reprendre une installation coupée sans tout retélécharger. Il attend le retour d'internet et garde ton Wi-Fi.
+- L'installateur prévient avant de commencer : Secure Boot, batterie, peu de mémoire. Il montre aussi le temps restant.
+- Avec DMS, le PC demande ton mot de passe quand il sort de veille, comme avec Noctalia. C'est pour les nouvelles installations : sinon, active-le dans les réglages de DMS, écran de verrouillage.
+- Avec Noctalia : la barre reste ouverte quand la mémoire est pleine, et la recherche de fichiers de DMS ne tourne plus pour rien.
+- NVIDIA avec Noctalia : quand la carte plante et se répare, le PC ne redémarre plus pour rien.
+- Les traces de plantage tiennent vraiment dans 500 Mo, et un petit outil ne plante plus en cachette à chaque démarrage.
+
 ## 31 décembre 2026 : dossiers aux couleurs avec Noctalia et mises à jour plus rapides
 - La case « Dossiers aux couleurs du fond d'écran » de Nihility Customisation marche maintenant aussi avec Noctalia. Tes dossiers changent à chaque fond d'écran, et entre sombre et clair.
 - Ça marche avec Papirus, Breeze, Adwaita, Tela et Colloid. Les autres thèmes gardent leurs couleurs, et la page te le dit.
