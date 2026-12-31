@@ -43,9 +43,7 @@ in
 
   config = {
     # The game settings are for everyone.
-    dotfiles =
-      lib.genAttrs ([ "proton" ] ++ lib.optionals vars.dotfiles ready) (path: path)
-      // lib.optionalAttrs vars.dotfiles { "qtengine/config.json" = "qtengine/${vars.shell}.json"; };
+    dotfiles = lib.genAttrs ([ "proton" ] ++ lib.optionals vars.dotfiles ready) (path: path);
 
     # ---- Links ---- #
     # They point to the folder of the person, so an edit works without a rebuild. A setting that is newer than the
@@ -63,5 +61,17 @@ in
       CONFIG_DIR="${vars.configDir}" \
       ${pkgs.sync-home-paths}/bin/sync-home-paths
     '';
+
+    # ---- Qt Theme ---- #
+    # DMS writes this file again when the icons change, which replaces a link. So it is a copy, made once.
+    home.activation.qtTheme = lib.mkIf vars.dotfiles (
+      lib.hm.dag.entryAfter [ "syncHomePaths" ] ''
+        from="${home}/${vars.configDir}/config/qtengine/${vars.shell}.json"
+        to="${home}/.config/qtengine/config.json"
+        if [ -f "$from" ] && [ ! -e "$to" ]; then
+          run install -Dm644 "$from" "$to"
+        fi
+      ''
+    );
   };
 }
