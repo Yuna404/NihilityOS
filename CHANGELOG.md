@@ -1,5 +1,12 @@
 # Nouveautés de NihilityOS
 
+## 31 décembre 2026 : retour à une ancienne version et trou noir au démarrage
+- Page Mises à jour : la case « Versions » montre les versions gardées de ton système. Un bouton suffit pour revenir à l'une d'elles, et « Redémarre pour finir » s'affiche quand il le faut.
+- Les vieilles versions se suppriment aussi depuis là. Stockage garde juste un bouton pour y aller.
+- La console prend les couleurs de ton terminal.
+- Les fenêtres et les menus de nos applis sont transparents et floutés.
+- Au démarrage et à l'arrêt, un trou noir animé remplace les lignes de texte. Le menu de 5 secondes ne change pas. Échap montre le texte.
+
 ## 31 décembre 2026 : animations réparées et Matugen avec Noctalia
 - Animations : Umbriel ne dit plus que la configuration est invalide. Un ancien fichier se nettoie au prochain changement sur la page Animations.
 - Captures d'écran : un bouton pour choisir le dossier. Les raccourcis de DMS le suivent.

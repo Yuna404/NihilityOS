@@ -1,5 +1,13 @@
 # What is new in NihilityOS
 
+## 31 décembre 2026 : retour à une ancienne version et trou noir au démarrage
+### December 31, 2026: back to an older version, and a black hole at boot
+- Updates page: the "Versions" box shows the versions of your system that are kept. One button goes back to any of them, and "Restart to finish" shows when it is needed.
+- The old versions are deleted from there too. Storage only keeps a button to it.
+- The console has the colors of your terminal.
+- The windows and menus of our applications are see-through and blurred.
+- When the computer starts and stops, an animated black hole takes the place of the lines of text. The menu of 5 seconds does not change. Escape shows the text.
+
 ## 31 décembre 2026 : animations réparées et Matugen avec Noctalia
 ### December 31, 2026: animations repaired, and Matugen with Noctalia
 - Animations: Umbriel no longer says that the configuration is invalid. An old file is cleaned at the next change on the Animations page.
