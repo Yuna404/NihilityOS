@@ -1,0 +1,27 @@
+{
+  "nixMonitor": {
+    "enabled": true,
+    "showGenerations": false,
+    "showStoreSize": false
+  },
+  "wallpaperCarousel": {
+    "enabled": true,
+    "wallpaperDirectory": "/home/me/Pictures/Wallpapers",
+    "carouselMode": "wrap",
+    "overlayOpacity": 75,
+    "itemWidth": 300,
+    "itemHeight": 420,
+    "selectedScale": 108,
+    "expandMultiplier": 120,
+    "holdExpandRatio": 35
+  },
+  "roon": {
+    "enabled": true
+  },
+  "wallhavenCarousel": {
+    "enabled": true,
+    "tags": {},
+    "apiKey": "",
+    "purity": "110"
+  }
+}

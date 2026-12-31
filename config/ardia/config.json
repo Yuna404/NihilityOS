@@ -1,0 +1,10 @@
+{
+  "$schema": "./config.schema.json",
+  "theme": "matugen",
+  "settings": {
+    "interfaceStyle": "classic",
+    "openLinksInLittleArdia": false,
+    "newTabLinksOpenIn": "tab",
+    "autoPictureInPicture": false
+  }
+}

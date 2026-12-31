@@ -1,0 +1,8 @@
+result
+result-*
+*.hm-bak
+config/dms/plugins/
+config/dms/.firstlaunch
+config/dms/.changelog-*
+config/dms/zen.css
+backups/

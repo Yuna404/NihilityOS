@@ -1,0 +1,47 @@
+# ---- Colors For The Apps ---- #
+# Writes the colors of the wallpaper in the theme of each app.
+# The files of config/matugen/templates are shared with DMS.
+[theme.templates]
+builtin_ids = [
+  "gtk3",
+  "gtk4",
+  "kcolorscheme",
+]
+
+# ---- Desktop ---- #
+[theme.templates.user.umbriel]
+input_path = "~/.config/matugen/templates/umbriel.toml"
+output_path = "~/.config/umbriel/themes/umbriel.toml"
+
+[theme.templates.user.underterm]
+input_path = "templates/underterm"
+output_path = "~/.config/underterm/colors"
+
+[theme.templates.user.fractal_adjust]
+input_path = "~/.config/matugen/templates/fractal-adjust.css"
+output_path = "~/.config/fractal-adjust/theme.css"
+
+# ---- Apps ---- #
+[theme.templates.user.ardia]
+input_path = "~/.config/matugen/templates/ardia.json"
+output_path = "~/.config/ardia/themes/matugen.json"
+post_hook = 'bash "$HOME/.config/matugen/scripts/apply-ardia.sh" >/dev/null 2>&1 &'
+
+[theme.templates.user.nihility_center]
+input_path = "~/.config/matugen/templates/nihility-center.json"
+output_path = "~/.config/nihility-center/theme.json"
+
+[theme.templates.user.zed]
+input_path = "~/.config/matugen/templates/zed.json"
+output_path = "~/.config/zed/themes/noctalia.json"
+
+# ---- Games ---- #
+[theme.templates.user.steam]
+input_path = "~/.config/matugen/templates/steam.css"
+output_path = "~/.cache/nihilityos/steam.css"
+# Only when the theme is there: creating the folder of Steam before Steam would break its installation.
+post_hook = 'd="$HOME/.steam/steam/steamui/skins/Material-Theme/css/main/colors"; [ ! -d "$d" ] || cp "$HOME/.cache/nihilityos/steam.css" "$d/matugen.css"'
+
+[theme.templates.user.heroic]
+input_path = "~/.config/matugen/templates/heroic.css"
+output_path = "~/.config/heroic/themes/matugen.css"

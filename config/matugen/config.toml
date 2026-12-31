@@ -1,0 +1,39 @@
+# ---- Matugen ---- #
+# Writes the colors of the wallpaper in the theme of each app.
+[config]
+
+# ---- Desktop ---- #
+[templates.umbriel]
+input_path = '~/.config/matugen/templates/umbriel.toml'
+output_path = '~/.config/umbriel/themes/umbriel.toml'
+
+[templates.underterm]
+input_path = '~/.config/matugen/templates/underterm'
+output_path = '~/.config/underterm/colors'
+
+[templates.fractal_adjust]
+input_path = '~/.config/matugen/templates/fractal-adjust.css'
+output_path = '~/.config/fractal-adjust/theme.css'
+
+# ---- Apps ---- #
+[templates.ardia]
+input_path = '~/.config/matugen/templates/ardia.json'
+output_path = '~/.config/ardia/themes/matugen.json'
+post_hook = 'bash "$HOME/.config/matugen/scripts/apply-ardia.sh" >/dev/null 2>&1 &'
+
+[templates.nihility_center]
+input_path = '~/.config/matugen/templates/nihility-center.json'
+output_path = '~/.config/nihility-center/theme.json'
+
+[templates.zed]
+input_path = '~/.config/matugen/templates/zed.json'
+output_path = '~/.config/zed/themes/noctalia.json'
+
+# ---- Games ---- #
+[templates.steam]
+input_path = '~/.config/matugen/templates/steam.css'
+output_path = '~/.steam/steam/steamui/skins/Material-Theme/css/main/colors/matugen.css'
+
+[templates.heroic]
+input_path = '~/.config/matugen/templates/heroic.css'
+output_path = '~/.config/heroic/themes/matugen.css'

@@ -1,0 +1,21 @@
+{
+  "manifest": 3,
+  "id": "matugen-toolbar",
+  "name": "Matugen Toolbar",
+  "version": "1.0.0",
+  "description": "Tints the toolbar with the theme color in light mode.",
+  "capabilities": {
+    "chrome": true,
+    "uiOverrides": true,
+    "theme": true
+  },
+  "contributes": {
+    "slots": [
+      {
+        "slot": "toolbar.root",
+        "mode": "wrap",
+        "view": "src/toolbar.tsx"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Install NihilityOS
+Name[fr]=Installer NihilityOS
+Comment=Puts NihilityOS on this computer
+Comment[fr]=Met NihilityOS sur cet ordinateur
+Exec=nihility-installer
+Icon=nihility-installer
+Terminal=false
+Categories=System;
+StartupWMClass=nihility-installer

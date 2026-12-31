@@ -1,0 +1,9 @@
+{
+  "theme": {
+    "colorScheme": "/home/me/.local/share/color-schemes/noctalia.colors",
+    "iconTheme": "Colloid-Dark"
+  },
+  "misc": {
+    "dialogTheme": "xdgdesktopportal"
+  }
+}

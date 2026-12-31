@@ -1,0 +1,18 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "appleCalendar": {
+      "repo": "https://github.com/DrVivekLinux/dms-apple-widgets",
+      "path": "appleCalendar",
+      "commit": "054a9a7945e3dc3885d0e69c8b851596183629ae"
+    },
+    "nixMonitor": {
+      "repo": "https://github.com/antonjah/nix-monitor",
+      "commit": "ef3db9d5a525ddf41355e8c456b40d56480a6626"
+    },
+    "wallhavenCarousel": {
+      "repo": "https://github.com/alicercedigital/wallhaven-carousel",
+      "commit": "a2f61b2d0bfa6fb569cabb40d479c957111a5be7"
+    }
+  }
+}

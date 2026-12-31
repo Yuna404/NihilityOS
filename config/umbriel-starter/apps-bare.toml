@@ -1,0 +1,7 @@
+# What opens with the session, and your apps. Read by config.toml.
+[general]
+autostart = ["nihility-center"]
+
+[keybinds]
+"Mod+Return" = { action = "spawn foot", repeat = false }
+"Mod+Space" = { action = "spawn fuzzel", repeat = false }

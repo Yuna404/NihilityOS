@@ -1,0 +1,9 @@
+{
+  "theme": {
+    "colorScheme": "/home/me/.local/share/color-schemes/DankMatugen.colors",
+    "iconTheme": "Colloid-Dark-dms-e2adbbf2"
+  },
+  "misc": {
+    "dialogTheme": "xdgdesktopportal"
+  }
+}

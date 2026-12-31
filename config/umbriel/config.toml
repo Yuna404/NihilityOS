@@ -1,0 +1,29 @@
+# ---- Includes ---- #
+[include]
+files = [
+  "modules/outputs.toml",
+  "modules/input.toml",
+  "modules/layout.toml",
+  "modules/appearance.toml",
+  "modules/animations.toml",
+  "modules/rules.toml",
+  "modules/binds.toml",
+]
+
+[include.optional]
+files = ["~/.config/umbriel/shell.toml", "~/.config/umbriel/themes/umbriel.toml"]
+
+# ---- General ---- #
+[general]
+autostart = []
+xwayland_native_resolution = true
+focus_on_activate = true
+show_cheatsheet = false
+
+# ---- Environment ---- #
+[environment]
+QT_STYLE_OVERRIDE = "Darkly"
+
+# ---- Screenshot ---- #
+[screenshot]
+path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"

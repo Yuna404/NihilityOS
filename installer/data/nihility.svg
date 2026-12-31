@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="glow" cx="64" cy="64" r="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0.420" stop-color="#ff2d55" stop-opacity="0.850"/>
+      <stop offset="0.620" stop-color="#8b2be2" stop-opacity="0.420"/>
+      <stop offset="1" stop-color="#3a0f6b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="disk" x1="4" y1="64" x2="124" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6d28d9" stop-opacity="0.150"/>
+      <stop offset="0.220" stop-color="#a02be0"/>
+      <stop offset="0.480" stop-color="#ff3b5c"/>
+      <stop offset="0.640" stop-color="#fff1f4"/>
+      <stop offset="0.800" stop-color="#ff2446"/>
+      <stop offset="1" stop-color="#c1122f" stop-opacity="0.150"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="36" y1="36" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b57bff"/>
+      <stop offset="0.450" stop-color="#ffe9ee"/>
+      <stop offset="1" stop-color="#ff2446"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#glow)"/>
+  <g transform="rotate(-20 64 64)">
+    <path d="M3 64C8 54 34 49 64 49S120 54 125 64C112 58 92 56 64 56S16 58 3 64Z" fill="url(#disk)"/>
+    <circle cx="64" cy="64" r="29" fill="#050308"/>
+    <circle cx="64" cy="64" r="31" fill="none" stroke="url(#ring)" stroke-width="5"/>
+    <path d="M3 64C8 75 34 81 64 81S120 75 125 64C112 69 92 71 64 71S16 69 3 64Z" fill="url(#disk)"/>
+  </g>
+</svg>

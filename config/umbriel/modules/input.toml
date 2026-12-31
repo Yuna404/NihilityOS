@@ -1,0 +1,26 @@
+# ---- Keyboard ---- #
+[input.keyboard]
+numlock_toggle = true
+
+# ---- Cursor ---- #
+[input.cursor]
+theme = "phinger-cursors-dark"
+size = 32
+
+# ---- Mouse ---- #
+[input.mouse]
+accel_profile = "flat"
+sensitivity = 0.0
+
+# ---- Touchpad ---- #
+[input.touchpad]
+tap = true
+accel_profile = "flat"
+sensitivity = 0.0
+natural_scroll = true
+disable_while_typing = true
+
+# ---- Focus ---- #
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.25

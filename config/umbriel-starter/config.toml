@@ -1,0 +1,46 @@
+# Your Umbriel, almost empty: build it the way you like.
+# An edit is used as soon as the file is saved. All the settings: https://docs.noctalia.dev/umbriel/
+
+[include.optional]
+files = ["~/.config/umbriel/apps.toml", "~/.config/umbriel/shell.toml"]
+
+# ---- Look ---- #
+[layout]
+gap = 8
+
+# ---- Mouse And Touchpad ---- #
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+# ---- Keybinds ---- #
+# Mod is the Windows key. Mod+Shift+Slash shows this list on the screen.
+[keybinds]
+# Apps
+"Mod+I" = { action = "spawn nihility-center", repeat = false }
+
+# Windows
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Right" = "column-move-right"
+"Alt+Tab" = "window-switcher-hold all"
+
+# Workspaces
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+
+# Session
+"Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+Shift+E" = { action = "session-quit", repeat = false }

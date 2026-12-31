@@ -1,0 +1,31 @@
+# ---- Animations ---- #
+[animation]
+enabled = true
+
+[animation.workspaces]
+curve = "spring:0.85,140"
+
+[animation.windows_in]
+curve = "spring:0.85,140"
+
+[animation.windows_out]
+curve = "spring:0.85,140"
+
+[animation.windows_move]
+curve = "spring:0.85,140"
+
+[animation.windows_resize]
+curve = "spring:0.85,140"
+
+[animation.overview]
+curve = "spring:0.85,90"
+workspace_curve = "spring:0.85,140"
+
+[animation.windows_opacity]
+curve = "spring:0.95,220"
+
+[animation.border]
+curve = "spring:0.95,220"
+
+[animation.scratchpad]
+curve = "spring:0.95,220"

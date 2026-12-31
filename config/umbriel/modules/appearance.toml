@@ -1,0 +1,21 @@
+# ---- Appearance ---- #
+[appearance]
+prefer_no_csd = true
+corner_radius = 15
+border_width = 2
+
+[appearance.blur]
+enabled = true
+radius = 4
+passes = 4
+client_requests = true
+
+[appearance.shadow]
+enabled = true
+
+[appearance.title_bar]
+mode = "off"
+
+# ---- Hot Corners ---- #
+[hot_corners.top_left]
+enabled = false

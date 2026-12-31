@@ -1,0 +1,13 @@
+# ---- Font ---- #
+font = JetBrains Mono:size=14
+
+# ---- Window ---- #
+padding-x = 12
+padding-y = 12
+title-bar = false
+background-opacity = 0.75
+
+# ---- Cursor ---- #
+cursor-shape = block
+cursor-blink = true
+cursor-blink-stop = 0

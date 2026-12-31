@@ -1,0 +1,79 @@
+# ---- Windows Of DMS ---- #
+[[window_rule]]
+match.app_id = [
+  "^(dev.duxlabs.shell|com.danklinux.dms)$",
+]
+
+default_floating = true
+opacity = 1.0
+
+# ---- Layer Rules ---- #
+[[layer_rule]]
+match.namespace = [
+  "^dms:notification-popup$",
+]
+
+block_capture = true
+
+[[layer_rule]]
+match.namespace = [
+  "^dms:(bar|dock|popout|osd|dankisland|notification-popup|context-menu)$",
+]
+
+blur = true
+blur_ignore_alpha = 0.4
+
+[[layer_rule]]
+match.namespace = [
+  "^dms:(dock|popout|osd|dankisland|notification-popup|context-menu)$",
+]
+
+blur_optimized = false
+
+# ---- Keybinds ---- #
+[keybinds]
+"Alt+Print" = { action = "spawn dms screenshot window", repeat = false }
+"Alt+XF86Launch1" = { action = "spawn dms screenshot window", repeat = false }
+"Ctrl+Alt+Delete" = { action = "spawn dms ipc call processlist focusOrToggle", repeat = false }
+"Ctrl+Alt+M" = { action = "spawn dms ipc call processlist focusOrToggle", repeat = false }
+"Ctrl+Print" = { action = "spawn dms screenshot full", repeat = false }
+"Ctrl+XF86AudioLowerVolume" = { action = "spawn dms ipc call mpris decrement 3", allow_when_locked = true }
+"Ctrl+XF86AudioRaiseVolume" = { action = "spawn dms ipc call mpris increment 3", allow_when_locked = true }
+"Ctrl+XF86Launch1" = { action = "spawn dms screenshot full", repeat = false }
+"Mod+A" = { release = "spawn dms ipc call spotlight-bar toggle", repeat = false }
+"Mod+Alt+I" = { action = "spawn dms ipc call inhibit toggle", repeat = false }
+"Mod+Alt+L" = { action = "spawn dms ipc call lock lock", repeat = false }
+"Mod+Alt+N" = { action = "spawn dms ipc call night toggle", repeat = false }
+"Mod+Alt+R" = { action = "spawn dms ipc call workspace-rename open", repeat = false }
+"Mod+Comma" = { action = "spawn dms ipc call settings focusOrToggle", repeat = false }
+"Mod+Ctrl+N" = { action = "spawn dms ipc call notifications toggle", repeat = false }
+"Mod+Ctrl+S" = { action = "spawn dms ipc call scratchpad restore", repeat = false }
+"Mod+D" = { action = "spawn dms ipc call dash toggle ''", repeat = false }
+"Mod+E" = { action = "spawn dms ipc call defaultApp fileManager", repeat = false }
+"Mod+M" = { action = "spawn dms ipc call dash toggle media", repeat = false }
+"Mod+N" = { action = "spawn dms ipc call notepad toggle", repeat = false }
+"Mod+P" = { action = "spawn dms ipc outputs cycleProfile", repeat = false }
+"Mod+S" = { action = "spawn dms ipc call control-center toggle", repeat = false }
+"Mod+Shift+A" = { action = "spawn dms ipc call spotlight toggle", repeat = false }
+"Mod+Shift+C" = { action = "spawn dms ipc call color-picker toggle", repeat = false }
+"Mod+Shift+N" = { action = "spawn dms ipc call notepad toggleExpand", repeat = false }
+"Mod+Shift+S" = { action = "spawn dms screenshot", repeat = false }
+"Mod+Shift+Q" = { action = "spawn dms ipc call mpris previous", allow_when_locked = true, repeat = false }
+"Mod+Shift+W" = { action = "spawn dms ipc call mpris next", allow_when_locked = true, repeat = false }
+"Mod+Shift+Z" = { action = "spawn dms ipc call mpris playPause", allow_when_locked = true, repeat = false }
+"Mod+Shift+X" = { release = "spawn dms ipc call powermenu toggle", repeat = false }
+"Mod+V" = { action = "spawn dms ipc call clipboard toggle", repeat = false }
+"Mod+Y" = { action = "spawn dms ipc call wallhavenCarousel toggle", repeat = false }
+"XF86AudioLowerVolume" = { action = "spawn dms ipc call audio decrement 3", allow_when_locked = true }
+"XF86AudioMicMute" = { action = "spawn dms ipc call audio micmute", allow_when_locked = true, repeat = false }
+"XF86AudioMute" = { action = "spawn dms ipc call audio mute", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn dms ipc call mpris next", allow_when_locked = true }
+"XF86AudioPause" = { action = "spawn dms ipc call mpris playPause", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn dms ipc call mpris playPause", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn dms ipc call mpris previous", allow_when_locked = true }
+"XF86AudioRaiseVolume" = { action = "spawn dms ipc call audio increment 3", allow_when_locked = true }
+"XF86AudioStop" = { action = "spawn dms ipc call mpris stop", allow_when_locked = true, repeat = false }
+"XF86Launch1" = { action = "spawn dms screenshot", repeat = false }
+"XF86MonBrightnessDown" = { action = "spawn dms ipc call brightness decrement 5 ''", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn dms ipc call brightness increment 5 ''", allow_when_locked = true }
+"Mod+B" = { action = "spawn dms ipc call defaultApp browser", repeat = false }

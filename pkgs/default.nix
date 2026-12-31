@@ -1,0 +1,27 @@
+inputs: final: _prev:
+
+let
+  inherit (final.stdenv.hostPlatform) system;
+  fromFlake = name: inputs.${name}.packages.${system};
+in
+{
+  # ---- Scripts ---- #
+  # Each one is a file of scripts/ with the programs it needs.
+  bcd-sys = final.callPackage ./bcd-sys.nix { };
+  config-backup = final.callPackage ./config-backup.nix { };
+  disk-automount = final.callPackage ./disk-automount.nix { };
+  gpu-reset = final.callPackage ./gpu-reset.nix { };
+  keep-default-apps = final.callPackage ./keep-default-apps.nix { };
+  nvidia-gpu-watchdog = final.callPackage ./nvidia-gpu-watchdog.nix { };
+  steam-theme-lite = final.callPackage ./steam-theme-lite.nix { };
+  sync-home-paths = final.callPackage ./sync-home-paths.nix { };
+  windows-boot = final.callPackage ./windows-boot.nix { };
+
+  # ---- Flakes ---- #
+  # Packages that come from the inputs of flake.nix, used as pkgs.flakes.<name>.
+  flakes = {
+    ardia = (fromFlake "ardia").default;
+    dux-gop = (fromFlake "dux-gop").default;
+    underterm = final.callPackage ./underterm.nix { inherit fromFlake; };
+  };
+}

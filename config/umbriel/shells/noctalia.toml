@@ -1,0 +1,80 @@
+# ---- Windows Of Noctalia ---- #
+[[window_rule]]
+match.app_id = [
+  "^dev.noctalia.Noctalia$",
+]
+
+default_floating = true
+default_floating_size_px = { width = 1100, height = 800 }
+blur = true
+
+# ---- Layer Rules ---- #
+[[layer_rule]]
+match.namespace = [
+  "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|desktop-widget-.*)$",
+  "^noctalia-window-switcher",
+]
+
+blur = true
+blur_ignore_alpha = 0.4
+blur_optimized = false
+
+[[layer_rule]]
+match.namespace = [
+  "^noctalia-notification$",
+]
+
+block_capture = true
+
+# ---- Keybinds ---- #
+[keybinds]
+# Panels
+"Mod+A" = { release = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Shift+A" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+D" = { action = "spawn noctalia msg panel-toggle control-center calendar", repeat = false }
+"Mod+M" = { action = "spawn noctalia msg panel-toggle control-center media", repeat = false }
+"Mod+Ctrl+N" = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
+"Ctrl+Alt+Delete" = { action = "spawn noctalia msg panel-toggle control-center system", repeat = false }
+"Ctrl+Alt+M" = { action = "spawn noctalia msg panel-toggle control-center system", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Y" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+Shift+X" = { release = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+
+# Session
+"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Alt+I" = { action = "spawn noctalia msg caffeine-toggle", repeat = false }
+"Mod+Alt+N" = { action = "spawn noctalia msg nightlight-toggle", repeat = false }
+
+# Apps
+"Mod+E" = { action = "spawn dfiles open", repeat = false }
+"Mod+B" = { action = "spawn ardia", repeat = false }
+"Mod+Shift+C" = { action = "spawn noctalia msg color-pick", repeat = false }
+
+# Screenshots
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"XF86Launch1" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Ctrl+XF86Launch1" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"Alt+XF86Launch1" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+# Sound, music and brightness
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up 3", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down 3", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"Ctrl+XF86AudioRaiseVolume" = { action = "spawn noctalia msg media volume-up 3", allow_when_locked = true }
+"Ctrl+XF86AudioLowerVolume" = { action = "spawn noctalia msg media volume-down 3", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioStop" = { action = "spawn noctalia msg media stop", allow_when_locked = true, repeat = false }
+"Mod+Shift+W" = { action = "spawn noctalia msg media next", allow_when_locked = true, repeat = false }
+"Mod+Shift+Q" = { action = "spawn noctalia msg media previous", allow_when_locked = true, repeat = false }
+"Mod+Shift+Z" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
