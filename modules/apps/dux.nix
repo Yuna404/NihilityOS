@@ -1,14 +1,7 @@
 { ... }:
 
 {
-  # ---- Files And Editor ---- #
-  programs = {
-    dux-files = {
-      enable = true;
-      systemd.enable = false;
-      portal.enable = true;
-    };
-
-    dux-edit.enable = true;
-  };
+  # ---- Editor ---- #
+  # The file manager comes with the shell.
+  programs.dux-edit.enable = true;
 }

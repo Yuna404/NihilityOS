@@ -20,6 +20,10 @@
         };
       };
 
+  # ---- Files ---- #
+  # Luciole, by the authors of Noctalia. Also the window that opens and saves files in the other apps.
+  xdg.portal.extraPortals = [ pkgs.luciole ];
+
   # ---- Login Screen ---- #
   services.displayManager.noctalia-greeter = {
     enable = true;

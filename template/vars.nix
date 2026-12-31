@@ -13,6 +13,7 @@
 
   # ---- Desktop ---- #
   # The bar, the launcher and the login screen around Umbriel: "dms" or "noctalia".
+  # To change it, use the switch of Nihility Customisation: it also brings the settings of the other one.
   # With "none", the whole desktop is chosen in Nihility Store.
   shell = "dms";
 

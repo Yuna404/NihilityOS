@@ -1,5 +1,11 @@
 # Nouveautés de NihilityOS
 
+## 31 décembre 2026 : passer de DMS à Noctalia, et Luciole
+- Nihility Customisation : un bouton DMS / Noctalia sous le nom de l'appli. Il change la barre, les menus, l'écran de connexion et les raccourcis, puis tu redémarres le PC.
+- Tes réglages de DMS et de Noctalia sont gardés tous les deux : tu les retrouves en revenant.
+- Avec Noctalia, l'explorateur de fichiers est maintenant Luciole, fait par la même équipe. Il prend les couleurs du fond d'écran, et sert aussi à ouvrir et enregistrer des fichiers dans les autres applis.
+- Déjà sous Noctalia ? Luciole remplace Dux Files avec cette mise à jour. Si tu avais choisi un autre explorateur, il reste.
+
 ## 31 décembre 2026 : des Proton toujours à jour
 - Nihility Gaming : « Dernière version » installe le Proton le plus récent, dans l'édition que tu choisis (v3 par exemple). Tu le choisis une seule fois dans Steam, il se met à jour tout seul à l'ouverture de Nihility Gaming.
 - Le gros bouton Installer prend maintenant l'édition choisie, plus toujours la normale.

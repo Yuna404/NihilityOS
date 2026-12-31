@@ -8,6 +8,14 @@ default_floating = true
 default_floating_size_px = { width = 1100, height = 800 }
 blur = true
 
+[[window_rule]]
+match.app_id = [
+  "^dev.noctalia.luciole-chooser$",
+]
+
+default_floating = true
+default_floating_size_px = { width = 1270, height = 720 }
+
 # ---- Layer Rules ---- #
 [[layer_rule]]
 match.namespace = [
@@ -48,7 +56,7 @@ block_capture = true
 "Mod+Alt+N" = { action = "spawn noctalia msg nightlight-toggle", repeat = false }
 
 # Apps
-"Mod+E" = { action = "spawn dfiles open", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn ardia", repeat = false }
 "Mod+Shift+C" = { action = "spawn noctalia msg color-pick", repeat = false }
 

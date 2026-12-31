@@ -37,4 +37,10 @@ in
   home.activation.keepDefaultApps = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
     CONFIG_DIR="${vars.configDir}" ${keep}
   '';
+
+  # ---- After A Change Of Shell ---- #
+  # Its file manager and its Qt theme.
+  home.activation.followShell = lib.hm.dag.entryBetween [ "checkLinkTargets" ] [ "keepDefaultApps" ] ''
+    CONFIG_DIR="${vars.configDir}" SHELL_NAME="${vars.shell}" ${pkgs.follow-shell}/bin/follow-shell
+  '';
 }

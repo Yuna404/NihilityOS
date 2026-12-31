@@ -1,4 +1,5 @@
-{ vars, ... }:
+{ pkgs, vars, ... }:
+
 {
   # ---- Umbriel ---- #
   programs.umbriel.enable = true;
@@ -14,8 +15,22 @@
       "umbriel"
       "gtk"
     ];
-    "org.freedesktop.impl.portal.FileChooser" = [ "dfiles" ];
+    "org.freedesktop.impl.portal.FileChooser" =
+      {
+        dms = [ "dfiles" ];
+        noctalia = [
+          "luciole"
+          "gtk"
+        ];
+      }
+      .${vars.shell};
   };
+
+  # ---- Shell Switch ---- #
+  # Brings the settings of the other shell and changes vars.nix. Used by Nihility Customisation, or in a terminal.
+  environment.systemPackages = [ (pkgs.nihilityos-shell.override { inherit (vars) configDir; }) ];
+  # Going back to this version of the system brings its shell back.
+  environment.etc."nihilityos/shell".text = vars.shell;
 
   # ---- Dotfiles ---- #
   # The complete settings, or a short file to build your own.

@@ -1,5 +1,12 @@
 # What is new in NihilityOS
 
+## 31 décembre 2026 : passer de DMS à Noctalia, et Luciole
+### December 31, 2026: change from DMS to Noctalia, and Luciole
+- Nihility Customisation: a DMS / Noctalia button under the name of the application. It changes the bar, the menus, the login screen and the shortcuts, then you restart the computer.
+- Your DMS settings and your Noctalia settings are both kept: you find them again when you come back.
+- With Noctalia, the file manager is now Luciole, by the same team. It takes the colors of the wallpaper, and also opens and saves files in the other applications.
+- Already on Noctalia? Luciole replaces Dux Files with this update. If you had chosen another file manager, it stays.
+
 ## 31 décembre 2026 : des Proton toujours à jour
 ### December 31, 2026: Protons always up to date
 - Nihility Gaming: "Latest version" installs the newest Proton, in the build that you choose (v3 for example). You choose it once in Steam, and it updates by itself when Nihility Gaming opens.
