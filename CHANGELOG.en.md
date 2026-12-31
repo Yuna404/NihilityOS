@@ -1,5 +1,11 @@
 # What is new in NihilityOS
 
+## 31 décembre 2026 : régler Niri et Umbriel
+### December 31, 2026: settings for Niri and Umbriel
+- Nihility Center: new category named after the running compositor, Niri or Umbriel. It sets the look, windows, window rules, keyboard and mouse, shortcuts, startup, screens, and all the other settings. Each change is checked by the compositor and can be undone.
+- Umbriel: the wallpaper is blurred behind Nihility Center on new installations. On a computer already installed, a button of the Look page turns it on.
+- The news is shown in the language of Nihility Center.
+
 ## 31 décembre 2026 : la page Écrans
 ### December 31, 2026: the Screens page
 - Nihility Center: new Screens page for Niri and Umbriel (resolution, refresh rate, scale, rotation, position, VRR, and HDR on Umbriel). A setting is tried for 15 seconds, then goes back by itself without an answer.
