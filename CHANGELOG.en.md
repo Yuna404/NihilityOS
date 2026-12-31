@@ -1,7 +1,11 @@
 # What is new in NihilityOS
 
-## 31 décembre 2026 : Matugen avec Noctalia
-### December 31, 2026: Matugen with Noctalia
+## 31 décembre 2026 : animations réparées et Matugen avec Noctalia
+### December 31, 2026: animations repaired, and Matugen with Noctalia
+- Animations: Umbriel no longer says that the configuration is invalid. An old file is cleaned at the next change on the Animations page.
+- Screenshots: a button to choose the folder. The shortcuts of DMS follow it.
+- Screens: the settings are also kept with "From nothing".
+- Small window: texts are no longer squeezed.
 - With Noctalia, the Matugen page now shows the whole list, with a search, to turn each application on or off. It is the same list as in the settings of Noctalia.
 - With Noctalia, an old color file is replaced without a copy. The page says so first.
 - Applications that are not installed yet show their real icon, fetched online when there is one.
