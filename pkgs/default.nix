@@ -11,8 +11,10 @@ in
   boot-splash = final.callPackage ./boot-splash.nix { };
   config-backup = final.callPackage ./config-backup.nix { };
   disk-automount = final.callPackage ./disk-automount.nix { };
+  follow-shell = final.callPackage ./follow-shell.nix { };
   gpu-reset = final.callPackage ./gpu-reset.nix { };
   keep-default-apps = final.callPackage ./keep-default-apps.nix { };
+  nihilityos-shell = final.callPackage ./nihilityos-shell.nix { };
   nvidia-gpu-watchdog = final.callPackage ./nvidia-gpu-watchdog.nix { };
   steam-theme-lite = final.callPackage ./steam-theme-lite.nix { };
   sync-home-paths = final.callPackage ./sync-home-paths.nix { };

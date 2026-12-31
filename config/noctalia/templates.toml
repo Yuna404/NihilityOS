@@ -6,6 +6,7 @@ builtin_ids = [
   "gtk3",
   "gtk4",
   "kcolorscheme",
+  "luciole",
 ]
 
 # ---- Desktop ---- #

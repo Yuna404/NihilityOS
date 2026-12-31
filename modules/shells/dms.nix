@@ -20,6 +20,13 @@
 
     dank-calendar.enable = true;
 
+    # ---- Files ---- #
+    dux-files = {
+      enable = true;
+      systemd.enable = false;
+      portal.enable = true;
+    };
+
     # ---- Login Screen ---- #
     # Always runs on Niri, whatever the desktop.
     dms-greeter = {

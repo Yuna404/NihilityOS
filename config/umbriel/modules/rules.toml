@@ -35,6 +35,15 @@ default_floating = true
 default_floating_size_px = { width = 1280, height = 800 }
 default_position = { x = 0, y = 0, anchor = "center" }
 
+# Its tour shows how windows find their place: the terminal opens next to it.
+[[window_rule]]
+match.app_id = [
+  "^nihility-hello$",
+]
+
+default_floating = false
+default_scrolling_extent = 0.5
+
 # ---- Transparency & Blur ---- #
 [[window_rule]]
 match.app_id = [

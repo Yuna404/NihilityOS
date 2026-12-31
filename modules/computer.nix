@@ -22,7 +22,7 @@ in
     # Every module can read these. "inputs" also has what the person added in their flake.nix.
     specialArgs = {
       inputs = inputs // sources // { inherit (inputs) self; };
-      vars = lib.throwIf missing "vars.nix: \"shell\" or \"dotfiles\" was changed, but the config folder does not have their files. Put the old value back, or copy them from the config folder of NihilityOS." vars;
+      vars = lib.throwIf missing "vars.nix: \"shell\" or \"dotfiles\" was changed, but the config folder does not have their files. Put the old value back. To change the shell, use the switch of Nihility Customisation, or the command nihilityos-shell." vars;
       inherit folder;
     };
     modules = [
@@ -41,11 +41,11 @@ in
     # ---- Umbriel And Its Shell ---- #
     ++ lib.optionals (vars.shell != "none") [
       sources.umbriel.nixosModules.default
-      sources.dux-files.nixosModules.dux-files
       sources.dux-edit.nixosModules.dux-edit
     ]
     ++ lib.optionals (vars.shell == "dms") [
       sources.dux-shell.nixosModules.dank-material-shell
+      sources.dux-files.nixosModules.dux-files
       sources.dux-greeter.nixosModules.default
       sources.dux-calendar.nixosModules.dank-calendar
       sources.dux-plugin-registry.nixosModules.default

@@ -362,7 +362,7 @@ write_vars() {
 
   # ---- Profile ---- #
   # Chosen during the installation. The settings of the other profiles are not in config/, so keep these two.
-  # shell: the bar and the launcher around Umbriel. With none, the whole desktop comes from Nihility Center.
+  # shell: the bar and the launcher around Umbriel. The switch of Nihility Customisation changes it. With none, the whole desktop comes from Nihility Center.
   # dotfiles: the look and the shortcuts of NihilityOS. Without it, every app keeps its own.
   shell = \"\(if .preset == "minimal" then "none" else .shell end)\";
   dotfiles = \(.preset == "complete");

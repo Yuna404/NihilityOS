@@ -1,5 +1,18 @@
 # What is new in NihilityOS
 
+## 31 décembre 2026 : DMS ou Noctalia, Nihility Hello, applis par défaut et cache graphique
+### December 31, 2026: DMS or Noctalia, Nihility Hello, default apps and graphics cache
+- Nihility Customisation: a DMS / Noctalia button under the name of the application. It changes the bar, the menus, the login screen and the shortcuts, then you restart the computer.
+- Your DMS settings and your Noctalia settings are both kept: you find them again when you come back.
+- With Noctalia, the file manager is now Luciole, by the same team. It takes the colors of the wallpaper, and also opens and saves files in the other applications.
+- Already on Noctalia? Luciole replaces Dux Files with this update. If you had chosen another file manager, it stays.
+- A new application, Nihility Hello: it opens at the first start of a new installation. It sets the main keys (launcher, terminal, files, browser...), then lets you try them one by one.
+- If NihilityOS is already installed, it does not open by itself: it is in the launcher.
+- Nihility Center: a Default apps page. Choose what opens your pictures, videos, PDFs..., or go extension by extension.
+- Nihility Gaming: a Graphics cache page shows the room taken by the shaders of your graphics card and of each game of Steam, and a button empties them. Your games will stutter while they make them again.
+- The cards, the popups and the menus of our applications let a little of the wallpaper show, blurred. The more transparency you set in the gear, the more it shows; at 0 %, everything stays solid.
+- The menus no longer go past the edge of the window.
+
 ## 31 décembre 2026 : des Proton toujours à jour
 ### December 31, 2026: Protons always up to date
 - Nihility Gaming: "Latest version" installs the newest Proton, in the build that you choose (v3 for example). You choose it once in Steam, and it updates by itself when Nihility Gaming opens.
