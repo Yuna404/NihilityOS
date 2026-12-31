@@ -158,7 +158,8 @@ ApplicationWindow {
     height: 780
     minimumWidth: 900
     minimumHeight: 600
-    visible: true
+    // On a small screen the taskbar would hide "Next".
+    visibility: Screen.height < 900 || Screen.width < 1280 ? Window.Maximized : Window.Windowed
     title: "NihilityOS"
     color: theme.colors.window
     onClosing: close => close.accepted = installer.state !== "running"
