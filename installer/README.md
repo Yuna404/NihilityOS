@@ -54,7 +54,7 @@ The installation takes the newest NihilityOS online, even from an old USB drive.
   - They always keep what they use, plus 10 % (at least 10 GB for Windows, 5 GB for Linux).
   - Refused: BitLocker, LUKS, a system that is asleep (Windows "fast startup" too), errors on the disk, btrfs on several disks, an MBR disk.
   - `nihility-install room <disk>` shows what can be taken, it only reads. The old partition table is saved in `/tmp/partitions-before.gpt` until the restart.
-  - After a failure the new partitions are removed. The other system stays smaller.
+  - After a failure before the configuration is written, the new partitions are removed. The other system stays smaller.
 - "Replace a system" (`replace`): takes the place of one system. A NihilityOS also gives its own boot partition, unless another system starts from it. The other partitions stay as they are.
 - "Erase everything": the whole disk.
 - Both make a 4 GB boot partition (`NIHILITY`) and a btrfs partition (`NihilityOS`: `@`, `@home`, `@nix`).
@@ -64,6 +64,15 @@ The installation takes the newest NihilityOS online, even from an old USB drive.
   - Boot: 500 MB at least, on a GPT disk. A FAT one is kept with its files (the one of Windows works), an empty one is formatted.
   - /home (optional): kept, unless "Erase this /home too" is ticked. Take the same username to find your files. A hidden configuration that is already there becomes `nihilityos.before-<date>`, a `~/NixOS` is not touched.
   - Don't give it the boot partition of another NixOS that you keep: each NixOS removes the start menu lines of the other one.
+
+## When it is cut
+
+- A cut in the network: the installer waits for 20 minutes and goes on by itself.
+- A failure, a power cut, a restart of the USB drive: the new partitions stay, with a note in `@nix/nihility-unfinished.json` (the answers, never the password). The window offers "Go on" (`resume <id>`), and what was downloaded is not downloaded again. "Start over" is `forget <id>`: in "Next to it" the two new partitions go away, unless another system started to use that boot partition.
+- The boot files are written last: a disk that starts always has a whole system with its password.
+- The note is ignored once the system was started.
+
+The Wi-Fi of the USB drive is copied to the new system. To see these pages in the demo: `NIHILITY_DEMO="risks unfinished cut fail" nix run .#installer`.
 
 `plan` shows the commands without running them. With `NIHILITY_TEST=1` only files used as disks (`losetup -fP disk.img`) are accepted, never a real disk.
 

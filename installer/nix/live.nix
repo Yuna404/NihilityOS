@@ -128,8 +128,10 @@ in
     "xdg/powerdevilrc".text = ''
       [AC][SuspendAndShutdown]
       AutoSuspendAction=0
+      LidAction=0
       [Battery][SuspendAndShutdown]
       AutoSuspendAction=0
+      LidAction=0
     '';
     "xdg/autostart/nihility-installer.desktop".text = ''
       [Desktop Entry]
@@ -160,6 +162,9 @@ in
     pkgs.nano
   ];
   documentation.nixos.enable = lib.mkOverride 50 false;
+
+  # The memory holds the live system and the plans of the new one: compressed, 8 GB are enough.
+  zramSwap.enable = true;
 
   # Nobody needs to enter the live system from the network.
   services.openssh.enable = false;
