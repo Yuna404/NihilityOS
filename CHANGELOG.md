@@ -1,6 +1,9 @@
 # Nouveautés de NihilityOS
 
-## 31 décembre 2026 : mises à jour plus rapides
+## 31 décembre 2026 : dossiers aux couleurs avec Noctalia et mises à jour plus rapides
+- La case « Dossiers aux couleurs du fond d'écran » de Nihility Customisation marche maintenant aussi avec Noctalia. Tes dossiers changent à chaque fond d'écran, et entre sombre et clair.
+- Ça marche avec Papirus, Breeze, Adwaita, Tela et Colloid. Les autres thèmes gardent leurs couleurs, et la page te le dit.
+- Les looks complets gardent aussi ce choix avec Noctalia.
 - Nos applis et DMS arrivent déjà construits. Ton PC les télécharge au lieu de les compiler, dès la mise à jour d'après celle-ci.
 
 ## 31 décembre 2026 : erreurs en clair, looks complets, réglages par jeu et limite de versions
