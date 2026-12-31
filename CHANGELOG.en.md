@@ -1,5 +1,9 @@
 # What is new in NihilityOS
 
+## 31 décembre 2026 : mises à jour plus rapides
+### December 31, 2026: faster updates
+- Our applications and DMS now come already built. Your computer downloads them instead of compiling them, starting with the update after this one.
+
 ## 31 décembre 2026 : erreurs en clair, looks complets, réglages par jeu et limite de versions
 ### December 31, 2026: clear errors, full looks, settings per game and a limit on versions
 - When an installation or an update fails, our applications say why in simple words, and what to do. A mistake in your configuration is shown with its file and line.

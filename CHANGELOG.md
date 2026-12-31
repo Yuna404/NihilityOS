@@ -1,5 +1,8 @@
 # Nouveautés de NihilityOS
 
+## 31 décembre 2026 : mises à jour plus rapides
+- Nos applis et DMS arrivent déjà construits. Ton PC les télécharge au lieu de les compiler, dès la mise à jour d'après celle-ci.
+
 ## 31 décembre 2026 : erreurs en clair, looks complets, réglages par jeu et limite de versions
 - Quand une installation ou une mise à jour rate, nos applis disent pourquoi en mots simples, et quoi faire. Une faute dans ta config est montrée avec le fichier et la ligne.
 - « Copier le rapport » prépare un texte pour demander de l'aide : l'erreur, les versions et ta carte graphique. Ton nom et ton dossier personnel sont enlevés. Relis-le avant de l'envoyer.
