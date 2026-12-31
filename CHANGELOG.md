@@ -1,6 +1,10 @@
 # Nouveautés de NihilityOS
 
-## 1er janvier 2027 : installations plus sûres, démarrage qui ne se bloque plus et verrouillage en veille
+## 1er janvier 2027 : « Bonne nuit », filet de sécurité au démarrage et installations plus sûres
+- « Bonne nuit », dans le lanceur d'applis : le PC finit tes téléchargements Steam, puis s'éteint ou se met en veille. Il attend aussi la fin d'une mise à jour. Pendant la dernière minute, une touche suffit pour l'arrêter.
+- Filet de sécurité au démarrage : une version qui rate l'écran de connexion trois fois est laissée de côté, et le PC en démarre une autre tout seul. Il est coupé par défaut : mets `bootRescue = true;` dans vars.nix pour l'allumer.
+- L'installateur a un mini-jeu autour du trou noir pour passer le temps, et de vraies photos de DMS et de Noctalia pour choisir.
+- Si une installation rate, un code à scanner avec ton téléphone prépare ta demande d'aide. Il ne contient que l'étape, le type de panne et ta carte graphique.
 - Une petite partition de démarrage pleine ne bloque plus les mises à jour : les plus vieilles versions quittent le menu de démarrage. Celle que tu utilises reste toujours.
 - Nihility Store : une installation continue même si tu fermes la fenêtre. Sans internet, la page te dit quoi faire et garde un bouton Réessayer.
 - Nihility Customisation : un look complet revient en entier, dossiers de DMS compris.

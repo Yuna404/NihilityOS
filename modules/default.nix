@@ -5,6 +5,7 @@
     # ---- System ---- #
     ./system/nix.nix
     ./system/boot.nix
+    ./system/boot-rescue.nix
     ./system/splash.nix
     ./system/kernel.nix
     ./system/memory.nix
@@ -37,6 +38,7 @@
     ./gaming/steam.nix
     ./gaming/steam-theme.nix
     ./gaming/hardware.nix
+    ./gaming/good-night.nix
 
     # ---- Computer Type ---- #
     ./profiles/${vars.profile}.nix

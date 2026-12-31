@@ -50,7 +50,7 @@ Questions {
         readonly property var names: (root.answers?.preset === "minimal" ? ["none"] : []).concat(["dms", "noctalia"])
         Repeater {
             model: shells.names
-            Choice { required property string modelData; width: (shells.width - 14 * (shells.names.length - 1)) / shells.names.length; height: 84; text: Tr.t("shell-" + modelData); detail: Tr.t("shellText-" + modelData); active: root.answers?.shell === modelData; onClicked: root.answers.shell = modelData }
+            Choice { required property string modelData; width: (shells.width - 14 * (shells.names.length - 1)) / shells.names.length; photo: modelData === "none" ? "" : "data/look-" + (root.answers?.preset === "complete" ? "complete" : "default") + "-" + modelData + ".jpg"; height: 84 + Math.round(width * 9 / 16); text: Tr.t("shell-" + modelData); detail: Tr.t("shellText-" + modelData); active: root.answers?.shell === modelData; onClicked: root.answers.shell = modelData }
         }
     }
     Notice { width: parent.width; tone: theme.colors.second; icon: "game"; text: Tr.t("presetSame") }

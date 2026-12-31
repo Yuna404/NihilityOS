@@ -21,6 +21,11 @@
   # The look and the shortcuts of NihilityOS. With false, every app keeps its own.
   dotfiles = true;
 
+  # ---- Start Rescue ---- #
+  # With true, a version of the system that does not reach the login screen three times is left aside, and the computer
+  # starts another one by itself.
+  bootRescue = false;
+
   # ---- Backups ---- #
   # A folder on another disk that also gets the backups, empty for none.
   backupCopy = "";

@@ -6,12 +6,16 @@ AbstractButton {
     id: root
 
     property string picture
+    // A photo over the text.
+    property url photo
     property string detail
     property string tag
     property bool active: false
     property color tone: theme.colors.accent
 
-    implicitHeight: Math.max(64, inside.implicitHeight + 32)
+    readonly property real photoHeight: photo.toString() === "" ? 0 : Math.round(width * 9 / 16)
+
+    implicitHeight: photoHeight + Math.max(64, inside.implicitHeight + 32)
     opacity: enabled ? 1 : 0.5
     Accessible.role: Accessible.RadioButton
     Accessible.name: text
@@ -27,11 +31,21 @@ AbstractButton {
         Ripple { control: root; radius: parent.radius }
     }
     contentItem: Item {
+        Image {
+            visible: root.photoHeight > 0
+            x: 9
+            y: 9
+            width: root.width - 18
+            height: root.photoHeight - 9
+            source: root.photo
+            sourceSize.width: 960
+            fillMode: Image.PreserveAspectCrop
+        }
         Icon {
             id: drawing
             visible: root.picture !== ""
             x: 18
-            anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenter: inside.verticalCenter
             width: 26
             height: 26
             name: root.picture
@@ -39,7 +53,7 @@ AbstractButton {
         }
         Column {
             id: inside
-            anchors { left: parent.left; leftMargin: root.picture !== "" ? 60 : 18; right: parent.right; rightMargin: 18; verticalCenter: parent.verticalCenter }
+            anchors { left: parent.left; leftMargin: root.picture !== "" ? 60 : 18; right: parent.right; rightMargin: 18; verticalCenter: parent.verticalCenter; verticalCenterOffset: root.photoHeight / 2 }
             spacing: 4
             Row {
                 width: parent.width
