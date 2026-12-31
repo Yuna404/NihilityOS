@@ -14,7 +14,7 @@
 
     systemd-boot = {
       enable = true;
-      configurationLimit = 8;
+      configurationLimit = 10;
 
       # Adds Windows to the boot menu when it is installed on this computer.
       extraInstallCommands = "${lib.getExe pkgs.windows-boot} ${config.boot.loader.efi.efiSysMountPoint} ${vars.locale} || true";
