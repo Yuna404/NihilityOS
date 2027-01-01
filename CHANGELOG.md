@@ -1,6 +1,7 @@
 # Nouveautés de NihilityOS
 
 ## 1er janvier 2027 : « Bonne nuit », filet de sécurité au démarrage et installations plus sûres
+- Nihility Gaming : une page Ta rétro met tes heures de jeu Steam sur une image à partager. Les heures comptent depuis le début, pas seulement cette année.
 - « Bonne nuit », dans le lanceur d'applis : le PC finit tes téléchargements Steam, puis s'éteint ou se met en veille. Il attend aussi la fin d'une mise à jour. Pendant la dernière minute, une touche suffit pour l'arrêter.
 - Filet de sécurité au démarrage : une version qui rate l'écran de connexion trois fois est laissée de côté, et le PC en démarre une autre tout seul. Il est coupé par défaut : mets `bootRescue = true;` dans vars.nix pour l'allumer.
 - L'installateur a un mini-jeu autour du trou noir pour passer le temps, et de vraies photos de DMS et de Noctalia pour choisir.

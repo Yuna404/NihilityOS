@@ -2,6 +2,7 @@
 
 ## 1er janvier 2027 : « Bonne nuit », filet de sécurité au démarrage et installations plus sûres
 ### January 1, 2027: "Good night", a start rescue and safer installations
+- Nihility Gaming: a recap page puts your Steam play time on one picture to share. The hours count from the beginning, not only this year.
 - "Good night", in the launcher: the computer finishes your Steam downloads, then turns off or goes to sleep. It also waits for the end of an update. In the last minute, any key stops it.
 - Start rescue: a version that misses the login screen three times is left aside, and the computer starts another one by itself. It is off by default: put `bootRescue = true;` in vars.nix to turn it on.
 - The installer has a small game around the black hole to pass the time, and real photos of DMS and Noctalia to help you choose.
