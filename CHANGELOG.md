@@ -12,6 +12,7 @@
 - « Copier le rapport » cache plus d'infos privées, sans cacher l'erreur.
 - L'installateur peut reprendre une installation coupée sans tout retélécharger. Il attend le retour d'internet et garde ton Wi-Fi.
 - L'installateur prévient avant de commencer : Secure Boot, batterie, peu de mémoire. Il montre aussi le temps restant.
+- Sur un petit écran, la barre ne cache plus le haut des applis Nihility. C'est pour les nouvelles installations.
 - Avec DMS, le PC demande ton mot de passe quand il sort de veille, comme avec Noctalia. C'est pour les nouvelles installations : sinon, active-le dans les réglages de DMS, écran de verrouillage.
 - Le clavier ne passe plus en QWERTY quand le fond d'écran change pendant que le PC est très occupé.
 - Avec Noctalia : la barre reste ouverte quand la mémoire est pleine, et la recherche de fichiers de DMS ne tourne plus pour rien.
