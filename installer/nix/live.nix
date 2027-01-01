@@ -162,6 +162,7 @@ in
     pkgs.nano
   ];
   documentation.nixos.enable = lib.mkOverride 50 false;
+  documentation.doc.enable = false;
 
   # The memory holds the live system and the plans of the new one: compressed, 8 GB are enough.
   zramSwap.enable = true;

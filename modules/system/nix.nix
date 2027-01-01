@@ -7,7 +7,9 @@
 {
   # ---- Nix ---- #
   nixpkgs.config.allowUnfree = true;
+  # The "man" pages stay. The web pages of the packages weigh 170 MB.
   documentation.nixos.enable = false;
+  documentation.doc.enable = false;
 
   # ---- Overlays ---- #
   # Add packages to pkgs. Ours are in the pkgs/ folder.
