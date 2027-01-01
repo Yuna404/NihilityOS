@@ -24,6 +24,7 @@ in
   keep-default-apps = final.callPackage ./keep-default-apps.nix { };
   nihilityos-shell = final.callPackage ./nihilityos-shell.nix { };
   nvidia-gpu-watchdog = final.callPackage ./nvidia-gpu-watchdog.nix { };
+  prepare-update = final.callPackage ./prepare-update.nix { };
   steam-theme-lite = final.callPackage ./steam-theme-lite.nix { };
   sync-home-paths = final.callPackage ./sync-home-paths.nix { };
   windows-boot = final.callPackage ./windows-boot.nix { };

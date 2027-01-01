@@ -12,5 +12,5 @@ writeShellApplication {
     power-profiles-daemon
     procps
   ];
-  text = builtins.readFile ../scripts/game-performance.sh;
+  text = builtins.readFile ../scripts/playing.sh + builtins.readFile ../scripts/game-performance.sh;
 }

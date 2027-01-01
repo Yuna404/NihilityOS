@@ -3,11 +3,6 @@
 choice=${XDG_CONFIG_HOME:-$HOME/.config}/nihilityos/performance
 chosen() { [ "$(cat "$choice" 2> /dev/null || true)" = game ]; }
 
-# Every game of Proton or Wine has a wineserver, and Steam starts the others with "reaper SteamLaunch".
-playing() {
-  pgrep -u "$UID" '^\.?wineserver' > /dev/null || pgrep -u "$UID" -f '^[^ ]*/reaper SteamLaunch' > /dev/null
-}
-
 chosen || exit 0
 now=
 while chosen; do

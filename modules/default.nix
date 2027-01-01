@@ -33,6 +33,7 @@
     # ---- Services ---- #
     ./services/disk-automount.nix
     ./services/prefix-dedupe.nix
+    ./services/prepare-update.nix
 
     # ---- Gaming ---- #
     ./gaming/steam.nix
