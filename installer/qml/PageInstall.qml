@@ -62,7 +62,7 @@ Item {
             }
         }
         Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: Tr.t(root.failed ? "failedTitle" : installer.state === "done" ? "doneTitle" : "installing"); color: root.failed ? theme.colors.danger : theme.colors.text; font.pixelSize: 28; font.weight: Font.Bold; wrapMode: Text.WordWrap }
-        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: root.failed ? Tr.t("problem-" + installer.problem) + (root.canGoOn ? "\n" + Tr.t("nothingLost") : "") : installer.state === "done" ? Tr.t("doneText") : Tr.t("installingText") + (installer.downloadSize > 0 ? " " + Tr.t("installingSize").arg(Tr.tenths(installer.downloadSize)) : ""); color: theme.colors.textMuted; font.pixelSize: 15; wrapMode: Text.WordWrap }
+        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: root.failed ? Tr.t("problem-" + installer.problem) + (root.canGoOn ? "\n" + Tr.t("nothingLost") : "") : installer.state === "done" ? Tr.t("doneText") : Tr.t("installingText") + (installer.downloadSize > 100000000 ? " " + Tr.t("installingSize").arg(Tr.tenths(installer.downloadSize)) : ""); color: theme.colors.textMuted; font.pixelSize: 15; wrapMode: Text.WordWrap }
 
         // A phone reads it and opens a message that is already written.
         Row {
