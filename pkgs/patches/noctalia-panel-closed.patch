@@ -1,0 +1,40 @@
+diff --git a/src/shell/panel/panel_manager.cpp b/src/shell/panel/panel_manager.cpp
+index ed4ae97f7..fb5d16eee 100644
+--- a/src/shell/panel/panel_manager.cpp
++++ b/src/shell/panel/panel_manager.cpp
+@@ -1036,6 +1036,19 @@ void PanelManager::openPanel(const std::string& panelId, PanelOpenRequest reques
+     surface.setAnimationManager(&m_animations);
+   };
+ 
++  // The compositor closes the surface when its output goes away. Without this the panel
++  // stays "open" on a dead surface, and a later request (polkit) is never shown.
++  const auto destroyWhenClosed = [this] {
++    m_layerSurface->setClosedCallback([this, closed = m_layerSurface] {
++      DeferredCall::callLater([this, closed] {
++        if (m_layerSurface == closed) {
++          ++m_destroyGeneration;
++          destroyPanel();
++        }
++      });
++    });
++  };
++
+   const auto resetPanelOpenState = [this] {
+     deactivateOutsideClickHandlers();
+     m_surface.reset();
+@@ -1317,6 +1330,7 @@ void PanelManager::openPanel(const std::string& panelId, PanelOpenRequest reques
+     auto layerSurfaceUnique = std::make_unique<LayerSurface>(m_platform->wayland(), std::move(attachedConfig));
+     m_layerSurface = layerSurfaceUnique.get();
+     m_surface = std::move(layerSurfaceUnique);
++    destroyWhenClosed();
+     configureSurfaceCallbacks(*m_surface);
+     if (wantsOutsideDismiss) {
+       m_panelOutputInputRect = InputRect{visualX, visualY, static_cast<int>(panelWidth), static_cast<int>(panelHeight)};
+@@ -1391,6 +1405,7 @@ void PanelManager::openPanel(const std::string& panelId, PanelOpenRequest reques
+   auto layerSurface = std::make_unique<LayerSurface>(m_platform->wayland(), std::move(surfaceConfig));
+   m_layerSurface = layerSurface.get();
+   m_surface = std::move(layerSurface);
++  destroyWhenClosed();
+   m_panelInsetX = detachedShadowBleed.left;
+   m_panelInsetY = detachedShadowBleed.up;
+   m_panelVisualWidth = panelWidth;

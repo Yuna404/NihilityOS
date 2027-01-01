@@ -5,6 +5,10 @@
   # Bar, launcher, notifications and settings.
   programs.noctalia = {
     enable = true;
+    # A screen that turns off while the password is asked: without this, the window never comes back.
+    package = pkgs.noctalia.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ../../pkgs/patches/noctalia-panel-closed.patch ];
+    });
     systemd.enable = true;
     recommendedServices.enable = true;
   };
