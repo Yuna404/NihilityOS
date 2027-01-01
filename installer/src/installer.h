@@ -23,6 +23,10 @@ class Installer : public QObject {
     Q_PROPERTY(QString problem READ problem NOTIFY stateChanged)
     Q_PROPERTY(QStringList warnings READ warnings NOTIFY stateChanged)
     Q_PROPERTY(int progress READ progress NOTIFY progressChanged)
+    Q_PROPERTY(bool waiting READ waiting NOTIFY stepChanged) // the connection is gone, the script waits for it
+    Q_PROPERTY(double downloadSize READ downloadSize NOTIFY stepChanged)
+    Q_PROPERTY(QString unfinished READ unfinished NOTIFY stateChanged) // after a failure: what resume() needs
+    Q_PROPERTY(QString cause READ cause NOTIFY stateChanged) // the line of the log that explains the failure
     Q_PROPERTY(QString lastLine READ lastLine NOTIFY lineAdded)
 
 public:
@@ -42,6 +46,10 @@ public:
     QString problem() const { return m_problem; }
     QStringList warnings() const { return m_warnings; }
     int progress() const { return m_progress; }
+    bool waiting() const { return m_waiting; }
+    double downloadSize() const { return m_downloadSize; }
+    QString unfinished() const { return m_unfinished; }
+    QString cause() const { return m_cause; }
     QString lastLine() const { return m_log.isEmpty() ? QString() : m_log.last(); }
 
     Q_INVOKABLE void detect();
@@ -51,6 +59,12 @@ public:
     Q_INVOKABLE void useKeyboard(const QString &layout, const QString &variant);
     Q_INVOKABLE void openPartitionManager();
     Q_INVOKABLE void start(const QVariantMap &answers, const QString &password);
+    // Goes on with an installation that was cut, or gives its space back. The disks are read again after "forget".
+    Q_INVOKABLE void resume(const QString &id, const QString &password);
+    Q_INVOKABLE void forget(const QString &id);
+    Q_INVOKABLE void copyReport();
+    // The address of a picture: a QR code that opens a new GitHub issue with the problem in it. Nothing is sent from here.
+    Q_INVOKABLE QString phoneCode();
     Q_INVOKABLE void backToQuestions();
     Q_INVOKABLE void reboot();
     Q_INVOKABLE QString log() const { return m_log.join(u'\n'); }
@@ -65,6 +79,8 @@ signals:
     void lineAdded(const QString &line);
 
 private:
+    void clear();
+    void launch(const QStringList &arguments, const QString &password);
     void read(const QString &line);
     void setState(const QString &state);
     void loadKeyboards();
@@ -85,6 +101,10 @@ private:
     QStringList m_warnings;
     QStringList m_log;
     int m_progress = 0;
+    bool m_waiting = false;
+    double m_downloadSize = 0;
+    QString m_unfinished;
+    QString m_cause;
     QProcess *m_run = nullptr;
     QTemporaryDir m_folder;
 };

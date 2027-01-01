@@ -8,12 +8,19 @@ in
   # ---- Scripts ---- #
   # Each one is a file of scripts/ with the programs it needs.
   bcd-sys = final.callPackage ./bcd-sys.nix { };
+  boot-rescue = final.callPackage ./boot-rescue.nix { };
   boot-splash = final.callPackage ./boot-splash.nix { };
   config-backup = final.callPackage ./config-backup.nix { };
   disk-automount = final.callPackage ./disk-automount.nix { };
   follow-shell = final.callPackage ./follow-shell.nix { };
   game-performance = final.callPackage ./game-performance.nix { };
+  good-night = final.callPackage ./good-night.nix { };
   gpu-reset = final.callPackage ./gpu-reset.nix { };
+  install-boot = final.callPackage ./install-boot.nix {
+    installer = null;
+    limit = null;
+    esp = null;
+  };
   keep-default-apps = final.callPackage ./keep-default-apps.nix { };
   nihilityos-shell = final.callPackage ./nihilityos-shell.nix { };
   nvidia-gpu-watchdog = final.callPackage ./nvidia-gpu-watchdog.nix { };

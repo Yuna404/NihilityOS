@@ -1,5 +1,26 @@
 # What is new in NihilityOS
 
+## 1er janvier 2027 : « Bonne nuit », filet de sécurité au démarrage et installations plus sûres
+### January 1, 2027: "Good night", a start rescue and safer installations
+- Nihility Gaming: the "My year" page puts your Steam play time on one picture to share. The hours count from the beginning, not only this year.
+- "Good night", in the launcher: the computer finishes your Steam downloads, then turns off or goes to sleep. It also waits for the end of an update. In the last minute, any key stops it.
+- Start rescue: a version that misses the login screen three times is left aside, and the computer starts another one by itself. It is off by default: put `bootRescue = true;` in vars.nix to turn it on.
+- The installer has a small game around the black hole to pass the time, and real photos of DMS and Noctalia to help you choose.
+- If an installation fails, a code to scan with your phone prepares your request for help. It only holds the step, the kind of failure and your graphics card.
+- A small boot partition that is full no longer blocks the updates: the oldest versions leave the start menu. The one you use always stays.
+- Nihility Store: an installation goes on even if you close the window. Without internet, the page tells you what to do and keeps a Try again button.
+- Nihility Customisation: a full look comes back whole, with the folders of DMS.
+- Nihility Center: the clean-up no longer offers to delete the data of an application you still use. Mail, passwords and wallets are never ticked in advance.
+- "Copy the report" hides more private information, without hiding the error.
+- The installer can go on with an installation that was cut, without downloading everything again. It waits for the internet to come back and keeps your Wi-Fi.
+- The installer warns you before it starts: Secure Boot, battery, little memory. It also shows the time left.
+- On a small screen, the bar no longer hides the top of the Nihility apps. This is for new installations.
+- With DMS, the computer asks for your password when it wakes up, as with Noctalia. This is for new installations: otherwise, turn it on in the settings of DMS, lock screen.
+- The keyboard no longer turns into a QWERTY one when the wallpaper changes while the computer is very busy.
+- With Noctalia: the bar stays open when the memory is full, and the file search of DMS no longer runs for nothing.
+- NVIDIA with Noctalia: when the card crashes and is repaired, the computer no longer restarts for nothing.
+- Crash traces really fit in 500 MB, and a small tool no longer crashes silently at every start.
+
 ## 31 décembre 2026 : dossiers aux couleurs avec Noctalia et mises à jour plus rapides
 ### December 31, 2026: folders in color with Noctalia, and faster updates
 - The box "Folders in the colors of the wallpaper" of Nihility Customisation now works with Noctalia too. Your folders change with each wallpaper, and between dark and light.

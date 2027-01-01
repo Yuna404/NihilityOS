@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  lib,
+  pkgs,
+  vars,
+  ...
+}:
 
 {
   # ---- Session ---- #
@@ -13,7 +18,15 @@
   services.xserver.desktopManager.runXdgAutostartIfNone = true;
 
   # ---- Portals ---- #
-  xdg.portal.xdgOpenUsePortal = true;
+  xdg.portal = {
+    xdgOpenUsePortal = true;
+  }
+  # Flatpak needs one, even after the last desktop of Nihility Store was removed: the system could not be built.
+  // lib.optionalAttrs (vars.shell == "none") {
+    enable = lib.mkDefault true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config.common.default = lib.mkDefault "gtk";
+  };
 
   # ---- Wayland ---- #
   # Electron and Java apps.

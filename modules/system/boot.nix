@@ -7,8 +7,20 @@
 }:
 
 {
+  # ---- Full Boot Partition ---- #
+  # Fewer versions in the start menu, instead of an update that fails.
+  options.system.build.installBootLoader = lib.mkOption {
+    apply =
+      installer:
+      pkgs.install-boot.override {
+        inherit installer;
+        limit = config.boot.loader.systemd-boot.configurationLimit;
+        esp = config.boot.loader.efi.efiSysMountPoint;
+      };
+  };
+
   # ---- Bootloader ---- #
-  boot.loader = {
+  config.boot.loader = {
     timeout = 5;
     grub.enable = false;
 
@@ -28,11 +40,11 @@
 
   # ---- Recovery ---- #
   # Keeps the Alt+SysRq shortcuts, useful when the system is frozen.
-  boot.kernel.sysctl = {
+  config.boot.kernel.sysctl = {
     "kernel.nmi_watchdog" = 0;
     "kernel.sysrq" = 1;
   };
 
   # ---- Temporary Files ---- #
-  boot.tmp.cleanOnBoot = true;
+  config.boot.tmp.cleanOnBoot = true;
 }

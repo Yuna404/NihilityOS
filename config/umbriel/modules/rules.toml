@@ -31,8 +31,8 @@ match.title = [
   "^Nihility [A-Z][a-z]+$",
 ]
 
+# Without a size here: the apps take 1280x800, or less on a small screen.
 default_floating = true
-default_floating_size_px = { width = 1280, height = 800 }
 default_position = { x = 0, y = 0, anchor = "center" }
 
 # Its tour shows how windows find their place: the terminal opens next to it.

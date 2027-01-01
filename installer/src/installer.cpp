@@ -1,13 +1,17 @@
 #include "installer.h"
 
+#include <QClipboard>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QGuiApplication>
 #include <QHash>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QTextStream>
 #include <QTimeZone>
+#include <QUrl>
+#include <QUrlQuery>
 #include <QtEndian>
 
 #include <algorithm>
@@ -188,14 +192,9 @@ void Installer::reboot()
 // ---- Installation ---- //
 void Installer::start(const QVariantMap &answers, const QString &password)
 {
-    if (m_run)
+    if (m_run || m_detecting)
         return;
-    m_log.clear();
-    m_warnings.clear();
-    m_problem.clear();
-    m_step.clear();
-    m_progress = 0;
-
+    clear();
     QFile file(m_folder.filePath(u"answers.json"_s));
     if (!file.open(QIODevice::WriteOnly) || file.write(QJsonDocument(QJsonObject::fromVariantMap(answers)).toJson()) < 0) {
         m_problem = u"answers"_s;
@@ -204,7 +203,59 @@ void Installer::start(const QVariantMap &answers, const QString &password)
     }
     file.close();
 
-    m_run = command({ m_demo ? u"demo"_s : u"run"_s, file.fileName() });
+    launch({ m_demo ? u"demo"_s : u"run"_s, file.fileName() }, password);
+}
+
+void Installer::resume(const QString &id, const QString &password)
+{
+    if (m_run || m_detecting || id.isEmpty())
+        return;
+    clear();
+    // It can be tried again, unless the script says that there is nothing left.
+    m_unfinished = id;
+    launch({ m_demo ? u"resume-demo"_s : u"resume"_s, id }, password);
+}
+
+void Installer::forget(const QString &id)
+{
+    if (m_run || m_detecting || id.isEmpty())
+        return;
+    m_unfinished.clear();
+    // Nothing else starts until the disks are read again.
+    m_detecting = true;
+    emit factsChanged();
+    QProcess *process = command({ m_demo ? u"forget-demo"_s : u"forget"_s, id });
+    const auto finish = [this, process] {
+        process->deleteLater();
+        m_detecting = false;
+        detect();
+    };
+    connect(process, &QProcess::finished, this, finish);
+    connect(process, &QProcess::errorOccurred, this, [finish](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart)
+            finish();
+    });
+    process->start();
+}
+
+void Installer::clear()
+{
+    m_log.clear();
+    m_warnings.clear();
+    m_problem.clear();
+    m_unfinished.clear();
+    m_cause.clear();
+    m_step.clear();
+    m_progress = 0;
+    m_waiting = false;
+    m_downloadSize = 0;
+    emit stepChanged();
+    emit progressChanged();
+}
+
+void Installer::launch(const QStringList &arguments, const QString &password)
+{
+    m_run = command(arguments);
     m_run->setProcessChannelMode(QProcess::MergedChannels);
     connect(m_run, &QProcess::readyReadStandardOutput, this, [this] {
         while (m_run && m_run->canReadLine())
@@ -220,6 +271,13 @@ void Installer::start(const QVariantMap &answers, const QString &password)
         m_run = nullptr;
         if (!good && m_problem.isEmpty())
             m_problem = u"unknown"_s;
+        if (m_problem == "disk-changed"_L1)
+            m_unfinished.clear();
+        // The last "error:" of Nix is the closest to the reason. "Error:" is ours, and only says which step failed.
+        if (!good) {
+            const auto line = std::find_if(m_log.crbegin(), m_log.crend(), [](const QString &one) { return one.contains("error:"_L1) && !one.trimmed().endsWith(u':'); });
+            m_cause = line == m_log.crend() ? QString() : line->trimmed().left(300);
+        }
         setState(good ? u"done"_s : u"failed"_s);
     };
     connect(m_run, &QProcess::finished, this, finish);
@@ -249,6 +307,14 @@ void Installer::read(const QString &line)
         emit progressChanged();
     } else if (line.startsWith("@error "_L1)) {
         m_problem = value;
+    } else if (line == "@waiting"_L1 || line.startsWith("@waiting "_L1)) {
+        m_waiting = !value.isEmpty();
+        emit stepChanged();
+    } else if (line.startsWith("@size "_L1)) {
+        m_downloadSize = value.toDouble();
+        emit stepChanged();
+    } else if (line.startsWith("@unfinished "_L1)) {
+        m_unfinished = value;
     } else if (line.startsWith("@warning "_L1)) {
         m_warnings.append(value);
     } else {
@@ -257,6 +323,31 @@ void Installer::read(const QString &line)
             m_log.removeFirst();
         emit lineAdded(line);
     }
+}
+
+// For a chat or a forum, from the browser of the live system.
+void Installer::copyReport()
+{
+    const QString head = u"NihilityOS, installation: %1, step: %2, problem: %3\n%4\n\n"_s.arg(m_state, m_step, m_problem, m_facts.value(u"cards"_s).toStringList().join(u'\n'));
+    QGuiApplication::clipboard()->setText(head + m_log.mid(qMax(0, m_log.size() - 200)).join(u'\n'));
+}
+
+QString Installer::phoneCode()
+{
+    // The page is public. Only the names of our own steps and problems, and the graphics card: no text of the log,
+    // it can hold the name of the person or of the computer.
+    const QString body = u"Step: %1\nProblem: %2\nCard: %3\n\nWhat I saw: \n"_s.arg(m_step, m_problem, m_facts.value(u"cards"_s).toStringList().join(u", "_s).left(120));
+    QUrl url(u"https://github.com/Yuna404/NihilityOS/issues/new"_s);
+    QUrlQuery query;
+    query.addQueryItem(u"title"_s, u"Installation: %1 (%2)"_s.arg(m_problem, m_step));
+    query.addQueryItem(u"body"_s, QString::fromLatin1(QUrl::toPercentEncoding(body)));
+    url.setQuery(query);
+    const QString file = m_folder.filePath(u"code.svg"_s);
+    QProcess process;
+    process.start(u"qrencode"_s, { u"-t"_s, u"SVG"_s, u"-l"_s, u"L"_s, u"-m"_s, u"2"_s, u"-o"_s, file });
+    process.write(url.toEncoded());
+    process.closeWriteChannel();
+    return process.waitForFinished(3000) && process.exitCode() == 0 ? QUrl::fromLocalFile(file).toString() : QString();
 }
 
 void Installer::backToQuestions()

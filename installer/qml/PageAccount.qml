@@ -16,7 +16,17 @@ Questions {
             hint: Tr.t("usernameHint")
             problem: !root.answers || text === "" || root.answers.usernameGood ? "" : Tr.t(root.answers.usernameTaken ? "usernameTaken" : "usernameBad")
             input.maximumLength: 31
-            onTextChanged: if (root.answers) root.answers.username = text
+            // "Élodie M" becomes "elodiem" while it is typed.
+            onTextChanged: {
+                const simple = text.normalize("NFD").replace(/[\u0300-\u036f\s]/g, "").toLowerCase();
+                if (simple !== text) {
+                    const place = input.cursorPosition - (text.length - simple.length);
+                    text = simple;
+                    input.cursorPosition = Math.max(0, place);
+                } else if (root.answers) {
+                    root.answers.username = text;
+                }
+            }
             onAccepted: host.input.forceActiveFocus()
         }
         Field {

@@ -1,5 +1,25 @@
 # Nouveautés de NihilityOS
 
+## 1er janvier 2027 : « Bonne nuit », filet de sécurité au démarrage et installations plus sûres
+- Nihility Gaming : la page « Ma rétro » met tes heures de jeu Steam sur une image à partager. Les heures comptent depuis le début, pas seulement cette année.
+- « Bonne nuit », dans le lanceur d'applis : le PC finit tes téléchargements Steam, puis s'éteint ou se met en veille. Il attend aussi la fin d'une mise à jour. Pendant la dernière minute, une touche suffit pour l'arrêter.
+- Filet de sécurité au démarrage : une version qui rate l'écran de connexion trois fois est laissée de côté, et le PC en démarre une autre tout seul. Il est coupé par défaut : mets `bootRescue = true;` dans vars.nix pour l'allumer.
+- L'installateur a un mini-jeu autour du trou noir pour passer le temps, et de vraies photos de DMS et de Noctalia pour choisir.
+- Si une installation rate, un code à scanner avec ton téléphone prépare ta demande d'aide. Il ne contient que l'étape, le type de panne et ta carte graphique.
+- Une petite partition de démarrage pleine ne bloque plus les mises à jour : les plus vieilles versions quittent le menu de démarrage. Celle que tu utilises reste toujours.
+- Nihility Store : une installation continue même si tu fermes la fenêtre. Sans internet, la page te dit quoi faire et garde un bouton Réessayer.
+- Nihility Customisation : un look complet revient en entier, dossiers de DMS compris.
+- Nihility Center : le ménage ne propose plus de supprimer les données d'une appli que tu utilises encore. Les mails, mots de passe et portefeuilles ne sont jamais cochés d'avance.
+- « Copier le rapport » cache plus d'infos privées, sans cacher l'erreur.
+- L'installateur peut reprendre une installation coupée sans tout retélécharger. Il attend le retour d'internet et garde ton Wi-Fi.
+- L'installateur prévient avant de commencer : Secure Boot, batterie, peu de mémoire. Il montre aussi le temps restant.
+- Sur un petit écran, la barre ne cache plus le haut des applis Nihility. C'est pour les nouvelles installations.
+- Avec DMS, le PC demande ton mot de passe quand il sort de veille, comme avec Noctalia. C'est pour les nouvelles installations : sinon, active-le dans les réglages de DMS, écran de verrouillage.
+- Le clavier ne passe plus en QWERTY quand le fond d'écran change pendant que le PC est très occupé.
+- Avec Noctalia : la barre reste ouverte quand la mémoire est pleine, et la recherche de fichiers de DMS ne tourne plus pour rien.
+- NVIDIA avec Noctalia : quand la carte plante et se répare, le PC ne redémarre plus pour rien.
+- Les traces de plantage tiennent vraiment dans 500 Mo, et un petit outil ne plante plus en cachette à chaque démarrage.
+
 ## 31 décembre 2026 : dossiers aux couleurs avec Noctalia et mises à jour plus rapides
 - La case « Dossiers aux couleurs du fond d'écran » de Nihility Customisation marche maintenant aussi avec Noctalia. Tes dossiers changent à chaque fond d'écran, et entre sombre et clair.
 - Ça marche avec Papirus, Breeze, Adwaita, Tela et Colloid. Les autres thèmes gardent leurs couleurs, et la page te le dit.

@@ -23,7 +23,11 @@
       fi
     '';
     extraSpecialArgs = { inherit folder inputs vars; };
-    sharedModules = lib.optional (vars.shell != "none") inputs.dux-search.homeModules.dsearch;
+    sharedModules = lib.optional (vars.shell == "dms") inputs.dux-search.homeModules.dsearch;
     users.${vars.username} = import ../../home;
   };
+
+  # ---- At Startup ---- #
+  # Its settings step opened the network folders for nothing, and they crashed when it closed.
+  systemd.services."home-manager-${vars.username}".environment.GIO_USE_VFS = "local";
 }

@@ -5,6 +5,13 @@
   programs.umbriel.enable = true;
   services.displayManager.defaultSession = "umbriel";
 
+  # Umbriel asks the system for the keyboard each time its colors change. When the answer is late, it uses this
+  # keyboard instead of a QWERTY one.
+  systemd.user.services.umbriel.environment = {
+    XKB_DEFAULT_LAYOUT = vars.keyboard;
+    XKB_DEFAULT_VARIANT = vars.keyboardVariant;
+  };
+
   # Umbriel asks for this priority to stay smooth when the processor is busy.
   systemd.services."user@".serviceConfig.LimitRTPRIO = 1;
 

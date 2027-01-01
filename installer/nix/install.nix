@@ -4,6 +4,7 @@
   runCommand,
   btrfs-progs,
   coreutils,
+  curl,
   dosfstools,
   e2fsprogs,
   efibootmgr,
@@ -36,6 +37,7 @@ writeShellApplication {
   runtimeInputs = [
     btrfs-progs
     coreutils
+    curl
     dosfstools
     e2fsprogs
     efibootmgr

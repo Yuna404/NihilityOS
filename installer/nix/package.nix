@@ -5,6 +5,7 @@
   ninja,
   qt6,
   curl,
+  qrencode,
   xkeyboard_config,
   nihility-install,
 }:
@@ -38,7 +39,10 @@ stdenv.mkDerivation {
   qtWrapperArgs = [
     "--set-default NIHILITY_INSTALL ${lib.getExe nihility-install}"
     "--set-default NIHILITY_XKB ${xkeyboard_config}/share/X11/xkb"
-    "--suffix PATH : ${lib.makeBinPath [ curl ]}"
+    "--suffix PATH : ${lib.makeBinPath [
+      curl
+      qrencode
+    ]}"
   ];
 
   meta = {

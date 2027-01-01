@@ -64,6 +64,7 @@ Questions {
         }
     }
     Text { visible: root.disks.length === 0 && !installer.detecting; text: Tr.t("diskNone"); color: theme.colors.textMuted; font.pixelSize: 15 }
+    Notice { width: parent.width; visible: !installer.detecting && (installer.facts.hiddenDisks ?? 0) > 0; text: Tr.t("riskHidden") }
     PushButton { kind: "soft"; text: Tr.t(installer.detecting ? "lookingDisks" : "refresh"); enabled: !installer.detecting; onClicked: installer.detect() }
     Item { width: 1; height: 6 }
 
