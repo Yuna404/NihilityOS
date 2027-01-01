@@ -3,7 +3,7 @@
 ## Janvier 2027 : mises à jour téléchargées à l'avance et Nihility Store plus clair
 - Les mises à jour peuvent se télécharger à l'avance, jamais pendant un jeu : quand tu cliques, il ne reste qu'à installer. C'est coupé par défaut : le choix est dans la roue de Nihility Center. Ça prend jusqu'à 10 Go en attendant.
 - Nihility Store : une seule carte par appli, même si elle existe à plusieurs endroits, avec la source recommandée.
-- Avec Noctalia : si l'écran s'éteint pendant que le PC demande ton mot de passe, la fenêtre revient. Avant, elle ne revenait plus.
+- Avec Noctalia : si l'écran s'éteint pendant que le PC demande ton mot de passe, tu peux recommencer. Avant, la fenêtre ne revenait plus jamais.
 - L'installateur te dit de noter ta clé BitLocker avant de désactiver Secure Boot, si tu as Windows.
 - 150 Mo de moins sur le disque : la documentation web des paquets n'est plus installée. Les pages `man` restent.
 

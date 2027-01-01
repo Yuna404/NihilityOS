@@ -12,6 +12,8 @@
   systemd.user.services.prepare-update = {
     description = "Download the next version of NihilityOS in advance";
     unitConfig.ConditionUser = vars.username;
+    # An installation must not wait for it.
+    restartIfChanged = false;
     serviceConfig = {
       Type = "oneshot";
       ExecStart = ''${lib.getExe pkgs.prepare-update} "%h/${vars.configDir}" ${vars.hostname}'';
