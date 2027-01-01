@@ -1,5 +1,13 @@
 # What is new in NihilityOS
 
+## Janvier 2027 : mises à jour téléchargées à l'avance et Nihility Store plus clair
+### January 2027: updates downloaded in advance and a clearer Nihility Store
+- Updates can be downloaded in advance, never during a game: when you click, only the installation is left. It is off by default: the choice is in the gear of Nihility Center. It takes up to 10 GB meanwhile.
+- Nihility Store: one card for each application, even when it exists in several places, with the recommended source.
+- With Noctalia: if the screen turns off while the computer asks for your password, the window comes back. Before, it never did.
+- The installer tells you to save your BitLocker key before turning Secure Boot off, if you have Windows.
+- 150 MB less on the disk: the web documentation of the packages is no longer installed. The `man` pages stay.
+
 ## 1er janvier 2027 : « Bonne nuit », filet de sécurité au démarrage et installations plus sûres
 ### January 1, 2027: "Good night", a start rescue and safer installations
 - Nihility Gaming: the "My year" page puts your Steam play time on one picture to share. The hours count from the beginning, not only this year.

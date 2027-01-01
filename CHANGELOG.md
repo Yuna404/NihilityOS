@@ -1,5 +1,12 @@
 # Nouveautés de NihilityOS
 
+## Janvier 2027 : mises à jour téléchargées à l'avance et Nihility Store plus clair
+- Les mises à jour peuvent se télécharger à l'avance, jamais pendant un jeu : quand tu cliques, il ne reste qu'à installer. C'est coupé par défaut : le choix est dans la roue de Nihility Center. Ça prend jusqu'à 10 Go en attendant.
+- Nihility Store : une seule carte par appli, même si elle existe à plusieurs endroits, avec la source recommandée.
+- Avec Noctalia : si l'écran s'éteint pendant que le PC demande ton mot de passe, la fenêtre revient. Avant, elle ne revenait plus.
+- L'installateur te dit de noter ta clé BitLocker avant de désactiver Secure Boot, si tu as Windows.
+- 150 Mo de moins sur le disque : la documentation web des paquets n'est plus installée. Les pages `man` restent.
+
 ## 1er janvier 2027 : « Bonne nuit », filet de sécurité au démarrage et installations plus sûres
 - Nihility Gaming : la page « Ma rétro » met tes heures de jeu Steam sur une image à partager. Les heures comptent depuis le début, pas seulement cette année.
 - « Bonne nuit », dans le lanceur d'applis : le PC finit tes téléchargements Steam, puis s'éteint ou se met en veille. Il attend aussi la fin d'une mise à jour. Pendant la dernière minute, une touche suffit pour l'arrêter.
